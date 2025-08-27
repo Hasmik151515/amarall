@@ -7,7 +7,7 @@ interface FooterProps {
 
 const Footer: React.FC<FooterProps> = ({ columns }) => {
   // Եթե 2 column է, նոր top-position = 1400px, եթե 3 column է, սովորական top
-  const topPosition = columns === 2 ? 1800 : 1050;
+  const topPosition = columns === 2 ? 3400 : 2700;
 
   return (
     <div className="relative h-[600px] w-[1550px]" style={{ top: `${topPosition}px` }}>

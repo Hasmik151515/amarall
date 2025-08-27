@@ -7,7 +7,7 @@ interface LastPartProps {
 
 const LastPart: React.FC<LastPartProps> = ({ columns }) => {
   // 2 column-ի դեպքում top բարձրացնենք
-  const topPosition = columns === 2 ? 1700 : 1000;
+  const topPosition = columns === 2 ? 3400 : 2700;
 
   return (
     <div>

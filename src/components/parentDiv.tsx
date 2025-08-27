@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import RegionFilter from "./RegionFilter";
 import PriceFilter from "./PriceFilter";
 import MaxPeople from "./MaxPeople";
@@ -7,18 +7,34 @@ import RoomCount from "./RoomCount";
 import Bathrooms from "./Bathrooms";
 import PoolOptions from "./PoolOptions";
 import Advantages from "./Advantages";
+import OffersList from "./OffersList"; // Offersneri cucak@ filterov
 
-const ParentDiv = () => (
-  <div>
-    <RegionFilter />
-    <PriceFilter />
-    <MaxPeople />
-    <Overnight />
-    <RoomCount />
-    <Bathrooms />/
-    <PoolOptions />
-    <Advantages />/
-  </div>
-);
+const ParentDiv = () => {
+  const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
+
+  return (
+    <div className="flex gap-5">
+      {/* Filters */}
+      <div>
+        <RegionFilter
+          selectedRegion={selectedRegion}
+          setSelectedRegion={setSelectedRegion}
+        />
+        <PriceFilter />
+        <MaxPeople />
+        <Overnight />
+        <RoomCount />
+        <Bathrooms />
+        <PoolOptions />
+        <Advantages />
+      </div>
+
+      {/* Offers */}
+      <div className="flex-1">
+        <OffersList selectedRegion={selectedRegion} />
+      </div>
+    </div>
+  );
+};
 
 export default ParentDiv;
