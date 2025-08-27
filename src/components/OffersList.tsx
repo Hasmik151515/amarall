@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-interface Offer {
+export interface Offer {
     id: string;
     image: string;
     location: string;
@@ -10,9 +10,10 @@ interface Offer {
 
 interface OffersListProps {
     selectedRegion: string | null;
+    searchResults?: Offer[];
 }
 
-function OffersList({ selectedRegion }: OffersListProps) {
+const OffersList: React.FC<OffersListProps> = ({ selectedRegion, searchResults }) => {
     const [offers, setOffers] = useState<Offer[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -20,38 +21,32 @@ function OffersList({ selectedRegion }: OffersListProps) {
         fetch("https://amaranoc4-default-rtdb.firebaseio.com/offers.json")
             .then((res) => res.json())
             .then((data) => {
-                if (!data) {
-                    setOffers([]); // ⚡ null depq
-                    setLoading(false);
-                    return;
-                }
-                const offersArray = Array.isArray(data) ? data : Object.values(data);
+                const offersArray = data ? (Array.isArray(data) ? data : Object.values(data)) : [];
                 setOffers(offersArray as Offer[]);
                 setLoading(false);
             })
             .catch(() => {
-                setOffers([]); // ⚡ error depq
+                setOffers([]);
                 setLoading(false);
             });
     }, []);
 
     if (loading) return <p>Loading offers...</p>;
 
+    const dataToShow = searchResults || offers;
+
     const filteredOffers = selectedRegion
-        ? offers.filter((offer) => offer.location === selectedRegion)
-        : offers;
+        ? dataToShow.filter((offer) => offer.location === selectedRegion)
+        : dataToShow;
 
     return (
-        <div className="grid grid-cols-3 gap-5">
+        <div className="grid grid-cols-3 gap-4 mt-5">
             {filteredOffers.map((offer) => (
-                <div
-                    key={offer.id}
-                    className="h-[370px] w-[330px] rounded-[10px] shadow p-2 border"
-                >
+                <div key={offer.id} className="border rounded p-2 shadow">
                     <img
-                        className="h-[250px] w-[330px] rounded-[10px]"
                         src={offer.image}
                         alt={offer.location}
+                        className="w-full h-40 object-cover rounded"
                     />
                     <p className="font-bold">{offer.location}</p>
                     <p>{offer.people} people</p>
@@ -60,6 +55,6 @@ function OffersList({ selectedRegion }: OffersListProps) {
             ))}
         </div>
     );
-}
+};
 
 export default OffersList;

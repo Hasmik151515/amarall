@@ -14,25 +14,19 @@ import Footer from "../components/footer";
 import LastPart from "../components/LastPart";
 import SearchResults from "../components/SearchResults";
 import SearchInput from "../components/SearchInput";
+import RegionFilter from "../components/RegionFilter";
+
 interface HomeProps {
   onLogout: () => void;
   userEmail: string | null;
 }
 
 const Home: React.FC<HomeProps> = ({ onLogout, userEmail }) => {
-  const [currentUserUid, setCurrentUserUid] = useState("");
-  const [favorites, setFavorites] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
   const [columns, setColumns] = useState<number>(3);
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
 
   const navigate = useNavigate();
-
-  const onToggleFavorite = (id: string) => {
-    setFavorites((prev) =>
-      prev.includes(id) ? prev.filter((favId) => favId !== id) : [...prev, id]
-    );
-  };
 
   useEffect(() => {
     async function fetchUid() {
@@ -41,29 +35,38 @@ const Home: React.FC<HomeProps> = ({ onLogout, userEmail }) => {
       const currentUser = usersSnapshot.docs.find(
         (doc) => doc.data().email === userEmail
       );
-      if (currentUser) setCurrentUserUid(currentUser.data().uid);
-      setLoading(false);
     }
-
     fetchUid();
   }, [userEmail]);
 
   return (
     <div>
-      {/* Search input */}
       <SearchInput searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
 
-      {/* Show search results or normal content */}
       {searchTerm ? (
         <SearchResults searchTerm={searchTerm} />
       ) : (
         <>
-          <ParentDiv />
+          {/* Top RegionFilter */}
+          {/* <RegionFilter
+            selectedRegion={selectedRegion}
+            setSelectedRegion={setSelectedRegion}
+          /> */}
+
+          {/* ParentDiv */}
+          <ParentDiv
+            selectedRegion={selectedRegion}
+            setSelectedRegion={setSelectedRegion}
+          />
+
+          {/* Content */}
           <MapCal />
           <HouseTypes />
           <Squareblock setColumns={setColumns} />
-          <BestOffer columns={columns} />
-          <CommonOffers columns={columns} />
+
+          <BestOffer columns={columns} selectedRegion={selectedRegion} />
+          <CommonOffers columns={columns} selectedRegion={selectedRegion} />
+
           <Pagination columns={columns} />
           <Footer columns={columns} />
           <LastPart columns={columns} />
@@ -74,7 +77,7 @@ const Home: React.FC<HomeProps> = ({ onLogout, userEmail }) => {
       <div className="p-5">
         <button
           onClick={onLogout}
-          className=" absolute"
+          className="absolute top-5 right-5 bg-red-500 text-white px-4 py-2 rounded"
         >
           Logout
         </button>
