@@ -37,9 +37,9 @@ const RoomCount: React.FC = () => {
 
     return (
         <div>
-            <p className="text-base font-medium absolute top-[770px] left-[120px]">Room count</p>
+            <p className="text-base font-medium absolute top-[670px] left-[20px]">Room count</p>
 
-            <div className="absolute top-[810px] left-[120px] grid grid-cols-3 gap-2">
+            <div className="absolute top-[710px] left-[20px] grid grid-cols-3 gap-1">
                 {roomCounts.map((option, index) => (
                     <div key={index} className={option.className}>
                         {option.label}

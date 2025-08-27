@@ -13,9 +13,9 @@ const ParentDiv = () => {
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
 
   return (
-    <div className="flex gap-5">
+    <div className="flex gap-5 ">
       {/* Filters */}
-      <div>
+      <div className="h-[2000px]  border border-gray-200 absolute left-[120px] top-[120px] rounded-[20px]">
         <RegionFilter
           selectedRegion={selectedRegion}
           setSelectedRegion={setSelectedRegion}
@@ -31,9 +31,9 @@ const ParentDiv = () => {
 
       {/* Offers */}
       <div className="flex-1">
-        <OffersList selectedRegion={selectedRegion} />
-      </div>
-    </div>
+        < OffersList selectedRegion={selectedRegion} />
+      </div >
+    </div >
   );
 };
 

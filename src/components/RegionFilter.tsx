@@ -52,7 +52,7 @@ function RegionFilter({ selectedRegion, setSelectedRegion }: RegionFilterProps) 
   }
 
   return (
-    <div className="w-[278px] rounded-[15px] p-5 border border-gray-200 relative left-[100px]">
+    <div className="w-[278px] rounded-[15px] p-5 relative top-[0px] ">
       <p className="relative left-2.5 top-2.5 font-medium">Region</p>
       <div className="h-[200px] w-[200px] overflow-y-scroll relative top-5 text-[#585e6d] font-normal grid grid-rows-[repeat(16,30px)]">
         {regions.map((region, idx) => (

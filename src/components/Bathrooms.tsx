@@ -34,9 +34,9 @@ const Bathrooms: React.FC = () => {
 
     return (
         <div>
-            <p className="text-base font-medium absolute top-[990px] left-[120px]">Bathrooms count</p>
+            <p className="text-base font-medium absolute top-[890px] left-[20px]">Bathrooms count</p>
 
-            <div className="absolute top-[1030px] left-[120px]">
+            <div className="absolute top-[930px] left-[20px]">
                 <div className="grid grid-cols-3 gap-2">
                     {bathrooms.map((bath, idx) => (
                         <div key={idx} className={bath.className}>
