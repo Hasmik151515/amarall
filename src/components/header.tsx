@@ -51,19 +51,24 @@ const Header: React.FC = () => {
       >
         <i className="fa-regular fa-user text-black"></i>
       </div>
+
+      {/* Heart icon + favorites count */}
       <div
         className="flex justify-center items-center relative cursor-pointer"
-        onClick={() => navigate("/favorites")} // navigate դեպի Favorites էջ
+        onClick={() => navigate("/favorites")}
       >
         <i className="fa-regular fa-heart text-[19px]"></i>
 
+        {/* Badge */}
+        {favorites.length > 0 && (
+          <span className="absolute top-[20px] left-[20px] bg-red-500 text-white text-xs font-bold rounded-full h-4 w-4 flex items-center justify-center">
+            {favorites.length}
+          </span>
+        )}
       </div>
+
       {/* Search input */}
-      <div className="flex justify-start items-center relative">
-
-      </div>
-
-
+      <div className="h-[34px] w-[200px] rounded-full text-[#101623] border border-[#101623] px-2 text-[15px] relative top-[30px] left-[1px]"></div>
     </div>
   );
 };
