@@ -34,9 +34,9 @@ const PoolOptions: React.FC = () => {
 
     return (
         <div>
-            <p className="text-base font-medium absolute top-[1140px] left-[120px]">Pool</p>
+            <p className="text-base font-medium absolute top-[1060px] left-[20px]">Pool</p>
 
-            <div className="absolute top-[1180px] left-[120px] grid grid-cols-2 grid-rows-3 gap-2">
+            <div className="absolute top-[1100px] left-[20px] grid grid-cols-2 grid-rows-3 gap-2">
                 {poolOptions.map((option, index) => (
                     <div key={index} className={option.className}>
                         {option.label}

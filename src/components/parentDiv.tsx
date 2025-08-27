@@ -15,7 +15,7 @@ const ParentDiv = () => {
   return (
     <div className="flex gap-5 ">
       {/* Filters */}
-      <div className="h-[2000px]  border border-gray-200 absolute left-[120px] top-[120px] rounded-[20px]">
+      <div className="h-[1600px]  border border-gray-200 absolute left-[120px] top-[120px] rounded-[20px]">
         <RegionFilter
           selectedRegion={selectedRegion}
           setSelectedRegion={setSelectedRegion}

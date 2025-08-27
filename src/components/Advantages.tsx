@@ -30,7 +30,7 @@ const Advantages: React.FC = () => {
   if (error) return <p>Error loading advantages: {error}</p>;
 
   return (
-    <div className="absolute left-[120px] top-[1400px]">
+    <div className="absolute left-[20px] top-[1300px]">
       <p className="text-base font-medium">Advantages</p>
       <div className="relative h-[250px] w-[200px] overflow-y-scroll text-[#585e6d] font-normal grid grid-rows-[repeat(16,30px)]">
         {advantages.map((adv, idx) => (
