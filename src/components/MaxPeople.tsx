@@ -1,12 +1,18 @@
 import React, { useState, useEffect } from "react";
 import { items } from "../data/search";
+import { icons } from "../data/icons";
 
 interface MaxPeopleProps {
   peopleCount: number;
   setPeopleCount: React.Dispatch<React.SetStateAction<number>>;
   setFilteredCount: React.Dispatch<React.SetStateAction<number>>;
 }
-
+interface Icons {
+  location: string;
+  users: string;
+  gazaraguyn: string;
+  pitak: string;
+}
 const MaxPeople: React.FC<MaxPeopleProps> = ({
   peopleCount,
   setPeopleCount,
@@ -32,8 +38,8 @@ const MaxPeople: React.FC<MaxPeopleProps> = ({
 
   return (
     <div>
-      <p className="text-lg font-medium mb-2">Max people count</p>
-      <div className="flex items-center gap-2 mb-4">
+      <p className="text-[16px] font-medium mb-2 absolute top-[100px] left-[100px] w-[300px]">Max people count</p>
+      <div className="flex items-center gap-2 mb-4 absolute top-[150px] left-[100px]">
         <button
           className="h-10 w-10 bg-gray-200 rounded-full flex justify-center items-center font-medium cursor-pointer"
           onClick={handleMinus}
@@ -53,19 +59,19 @@ const MaxPeople: React.FC<MaxPeopleProps> = ({
           +
         </button>
       </div>
-      < div className="relative w-full max-w-md p-4 border rounded-lg shadow-md bg-white" >
+      < div className=" w-full border rounded-lg  bg-white absolute " >
 
 
 
         {/* Display houses */}
-        <div className="space-y-4 max-h-64 overflow-y-auto border-lime-900">
+        <div className=" grid  grid-cols-[330px_330px_330px] absolute left-[430px] top-[-10px] h-[370px] gap-4" >
+          <p className="absolute top-[-70px] left-[10px] font-medium ">Best Offers</p>
           {displayItems.length > 0 ? (
             displayItems.map(item => (
-              <div key={item.id} className="relative p-2 border  rounded-md flex flex-col items-start">
-                <img
-                  className="h-[250px] w-full rounded-[10px] object-cover"
+              <div key={item.id} className="rounded-[10px] shadow-[4px_4px_10px_rgba(0,0,0,0.25)] relative w-full h-[370px]">
+                < img
+                  className="h-[250px] w-full rounded-t-lg object-cover"
                   src={item.image}
-                  alt={item.location}
                 />
 
                 {/* Favorites Heart (Placeholder, կարող ես անիմացիա ավելացնել) */}
@@ -74,17 +80,33 @@ const MaxPeople: React.FC<MaxPeopleProps> = ({
                 ></i>
 
                 {/* Տվյալների տեքստերը */}
-                <div className="absolute top-[260px] left-2 flex items-center gap-2">
-                  <span className="font-medium">{item.location}</span>
-                  <span className="font-medium ml-4">{item.people} people</span>
-                </div>
+                <img
+                  src={icons.location}
+                  className="absolute top-[260px] left-2 w-4 h-4"
+                  alt="location"
+                />
 
-                {item.hasGazar && (
-                  <span className="absolute top-[250px] right-[10px] font-medium bg-yellow-200 px-2 rounded">
-                    Gazaruyn
-                  </span>
-                )}
-
+                <span className="absolute top-[260px] left-10 font-medium">
+                  {item.location}
+                </span>
+                <img
+                  src={icons.users}
+                  className="absolute top-[290px] left-2 w-4 h-4"
+                  alt="users"
+                />
+                <span className="absolute top-[290px] left-10 font-medium">
+                  {item.people}
+                </span>
+                {
+                  item.hasGazar && (
+                    <img
+                      src={icons.gazaraguyn}
+                      className="absolute bottom-10 right-4 w-6 h-6"
+                      alt="gazar"
+                    />
+                  )
+                }
+                <img src={icons.pitak} className={item.className} alt="pitak" />
                 <span className={item.class}>{item.price}</span>
               </div>
             ))

@@ -28,14 +28,10 @@ const ParentDiv: React.FC<ParentDivProps> = ({
   return (
     <div className="flex gap-5">
       {/* Sidebar */}
-      <div className="h-[1600px] border border-gray-200 absolute left-[120px] top-[120px] rounded-[20px] p-5 flex flex-col gap-5">
+      <div className="h-[1600px] border border-gray-200 absolute left-[100px] top-[120px] rounded-[20px] p-5 flex flex-col gap-5">
         <RegionFilter selectedRegion={selectedRegion} setSelectedRegion={setSelectedRegion} />
         <PriceFilter />
-        <MaxPeople
-          peopleCount={maxPeopleCount}
-          setPeopleCount={setFilteredCount} // MaxPeople փոխում է filteredCount-ը
-          setFilteredCount={setFilteredCount}
-        />
+
         <Overnight />
         <RoomCount />
         <Bathrooms />
