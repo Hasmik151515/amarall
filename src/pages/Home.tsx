@@ -14,7 +14,8 @@ import Footer from "../components/footer";
 import LastPart from "../components/LastPart";
 import SearchResults from "../components/SearchResults";
 import SearchInput from "../components/SearchInput";
-import RegionFilter from "../components/RegionFilter";
+import MaxPeople from "../components/MaxPeople";
+import { Offer } from "../components/OffersList";
 
 interface HomeProps {
   onLogout: () => void;
@@ -25,9 +26,13 @@ const Home: React.FC<HomeProps> = ({ onLogout, userEmail }) => {
   const [columns, setColumns] = useState<number>(3);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
+  const [peopleCount, setPeopleCount] = useState<number>(0);
+  const [filteredCount, setFilteredCount] = useState<number>(0);
+  const [searchResults, setSearchResults] = useState<Offer[] | undefined>(undefined);
 
   const navigate = useNavigate();
 
+  // Fetch user data from Firestore
   useEffect(() => {
     async function fetchUid() {
       if (!userEmail) return;
@@ -35,38 +40,54 @@ const Home: React.FC<HomeProps> = ({ onLogout, userEmail }) => {
       const currentUser = usersSnapshot.docs.find(
         (doc) => doc.data().email === userEmail
       );
+      // Optional: do something with currentUser
     }
     fetchUid();
   }, [userEmail]);
 
   return (
     <div>
+      {/* Search Input */}
       <SearchInput searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
 
       {searchTerm ? (
         <SearchResults searchTerm={searchTerm} />
       ) : (
         <>
-          {/* Top RegionFilter */}
-          {/* <RegionFilter
-            selectedRegion={selectedRegion}
-            setSelectedRegion={setSelectedRegion}
-          /> */}
-
-          {/* ParentDiv */}
+          {/* Sidebar + OffersList */}
           <ParentDiv
             selectedRegion={selectedRegion}
             setSelectedRegion={setSelectedRegion}
+            searchResults={searchResults}
+            maxPeopleCount={peopleCount}
+            setFilteredCount={setFilteredCount}
           />
 
-          {/* Content */}
+          {/* MaxPeople filter */}
+          <div className="absolute top-[440px] left-[20px] z-50">
+            <MaxPeople
+              peopleCount={peopleCount}
+              setPeopleCount={setPeopleCount}
+              setFilteredCount={setFilteredCount}
+            />
+          </div>
+
+          {/* Other page content */}
           <MapCal />
           <HouseTypes />
           <Squareblock setColumns={setColumns} />
 
-          <BestOffer columns={columns} selectedRegion={selectedRegion} />
-          <CommonOffers columns={columns} selectedRegion={selectedRegion} />
-
+          {/* BestOffer, opacity controlled by filteredCount */}
+          <BestOffer
+            filteredCount={filteredCount}
+            columns={3}
+            selectedRegion={selectedRegion}
+          />
+          <CommonOffers
+            columns={columns}
+            selectedRegion={selectedRegion}
+            filteredCount={filteredCount} // <-- Ավելացնել սա
+          />
           <Pagination columns={columns} />
           <Footer columns={columns} />
           <LastPart columns={columns} />
