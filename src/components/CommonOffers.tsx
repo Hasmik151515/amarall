@@ -18,21 +18,29 @@ interface CommonOffersProps {
     columns: number;
     selectedRegion: string | null;
     filteredCount: number;
+    hideBestOffers: boolean; // ✅ որպես prop փոխանցվում է
 }
 
-const CommonOffers: React.FC<CommonOffersProps> = ({ columns, selectedRegion, filteredCount }) => {
+const CommonOffers: React.FC<CommonOffersProps> = ({
+    columns,
+    selectedRegion,
+    filteredCount,
+    hideBestOffers // ✅ ստանում ենք prop
+}) => {
     const gridCols =
         columns === 2 ? "grid-cols-[500px_500px]" : "grid-cols-[330px_330px_330px]";
 
-    // Եթե filteredCount > 0, ամբողջ CommonOffers-ն անջատվում է
-    const containerStyle =
-        filteredCount > 0 ? "opacity-0 pointer-events-none" : "opacity-100";
-
-    // ✅ Position-ները ըստ column-ի
+    // ✅ position-ները ըստ column-ի
     const positionStyle =
         columns === 2
-            ? "top-[2000px] left-[450px]" // 🔹 փոխի ինչպես ուզում ես
+            ? "top-[2000px] left-[450px]"
             : "top-[1600px] left-[450px]";
+
+    // ✅ opacity-ն նաև hideBestOffers-ի վրա հիմնված
+    const containerStyle =
+        filteredCount > 0 || hideBestOffers
+            ? "opacity-0 pointer-events-none transition-opacity duration-500"
+            : "opacity-100 transition-opacity duration-500";
 
     return (
         <div>
@@ -44,7 +52,6 @@ const CommonOffers: React.FC<CommonOffersProps> = ({ columns, selectedRegion, fi
                 className={`absolute w-[1020px] grid gap-4 ${gridCols} ${containerStyle} ${positionStyle}`}
             >
                 {commonOffers.map((offer: Offer, idx) => {
-                    // ✅ 2 column դեպքում 9-րդը չերևա
                     if (columns === 2 && idx === 8) return null;
 
                     const style =

@@ -82,6 +82,8 @@ const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
             columns={columns}
             selectedRegion={selectedRegion}
             filteredCount={filteredCount}
+            hideBestOffers={hideBestOffers} // ✅ controlled by Overnight
+
           />
 
           <Pagination columns={columns} />
