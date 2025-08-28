@@ -17,16 +17,19 @@ import SearchInput from "../components/SearchInput";
 import MaxPeople from "../components/MaxPeople";
 import PriceFilter from "../components/PriceFilter";
 
-const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({ onLogout, userEmail }) => {
+const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
+  onLogout,
+  userEmail,
+}) => {
   const [columns, setColumns] = useState<number>(3);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
   const [peopleCount, setPeopleCount] = useState<number>(0);
   const [filteredCount, setFilteredCount] = useState<number>(0);
+  const [hideBestOffers, setHideBestOffers] = useState(false); // ✅ New state
 
   const navigate = useNavigate();
 
-  // Fetch user data
   useEffect(() => {
     async function fetchUid() {
       if (!userEmail) return;
@@ -40,7 +43,6 @@ const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({ on
 
   return (
     <div>
-      {/* Search Input */}
       <SearchInput searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
 
       {searchTerm ? (
@@ -53,7 +55,8 @@ const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({ on
             setSelectedRegion={setSelectedRegion}
             searchResults={undefined}
             maxPeopleCount={peopleCount}
-            setFilteredCount={setFilteredCount} // Region + MaxPeople
+            setFilteredCount={setFilteredCount}
+            setHideBestOffers={setHideBestOffers} // ✅ Pass down
           />
 
           <PriceFilter setFilteredCount={setFilteredCount} />
@@ -64,29 +67,29 @@ const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({ on
             setFilteredCount={setFilteredCount}
           />
 
-          {/* Other content */}
           <MapCal />
           <HouseTypes />
           <Squareblock setColumns={setColumns} />
 
-          {/* BestOffer + CommonOffers controlled by filteredCount */}
+          {/* BestOffer + CommonOffers */}
           <BestOffer
-            filteredCount={filteredCount}
             columns={columns}
             selectedRegion={selectedRegion}
+            filteredCount={filteredCount}
+            hideBestOffers={hideBestOffers} // ✅ controlled by Overnight
           />
           <CommonOffers
             columns={columns}
             selectedRegion={selectedRegion}
             filteredCount={filteredCount}
           />
+
           <Pagination columns={columns} />
           <Footer columns={columns} />
           <LastPart columns={columns} />
         </>
       )}
 
-      {/* Logout button */}
       <div className="p-5">
         <button
           onClick={onLogout}
