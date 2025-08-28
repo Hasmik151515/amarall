@@ -15,24 +15,18 @@ import LastPart from "../components/LastPart";
 import SearchResults from "../components/SearchResults";
 import SearchInput from "../components/SearchInput";
 import MaxPeople from "../components/MaxPeople";
-import { Offer } from "../components/OffersList";
+import PriceFilter from "../components/PriceFilter";
 
-interface HomeProps {
-  onLogout: () => void;
-  userEmail: string | null;
-}
-
-const Home: React.FC<HomeProps> = ({ onLogout, userEmail }) => {
+const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({ onLogout, userEmail }) => {
   const [columns, setColumns] = useState<number>(3);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
   const [peopleCount, setPeopleCount] = useState<number>(0);
   const [filteredCount, setFilteredCount] = useState<number>(0);
-  const [searchResults, setSearchResults] = useState<Offer[] | undefined>(undefined);
 
   const navigate = useNavigate();
 
-  // Fetch user data from Firestore
+  // Fetch user data
   useEffect(() => {
     async function fetchUid() {
       if (!userEmail) return;
@@ -40,7 +34,6 @@ const Home: React.FC<HomeProps> = ({ onLogout, userEmail }) => {
       const currentUser = usersSnapshot.docs.find(
         (doc) => doc.data().email === userEmail
       );
-      // Optional: do something with currentUser
     }
     fetchUid();
   }, [userEmail]);
@@ -54,39 +47,38 @@ const Home: React.FC<HomeProps> = ({ onLogout, userEmail }) => {
         <SearchResults searchTerm={searchTerm} />
       ) : (
         <>
-          {/* Sidebar + OffersList */}
+          {/* Sidebar Filters */}
           <ParentDiv
             selectedRegion={selectedRegion}
             setSelectedRegion={setSelectedRegion}
-            searchResults={searchResults}
+            searchResults={undefined}
             maxPeopleCount={peopleCount}
+            setFilteredCount={setFilteredCount} // Region + MaxPeople
+          />
+
+          <PriceFilter setFilteredCount={setFilteredCount} />
+
+          <MaxPeople
+            peopleCount={peopleCount}
+            setPeopleCount={setPeopleCount}
             setFilteredCount={setFilteredCount}
           />
 
-          {/* MaxPeople filter */}
-          <div className="absolute top-[440px] left-[20px] z-50">
-            <MaxPeople
-              peopleCount={peopleCount}
-              setPeopleCount={setPeopleCount}
-              setFilteredCount={setFilteredCount}
-            />
-          </div>
-
-          {/* Other page content */}
+          {/* Other content */}
           <MapCal />
           <HouseTypes />
           <Squareblock setColumns={setColumns} />
 
-          {/* BestOffer, opacity controlled by filteredCount */}
+          {/* BestOffer + CommonOffers controlled by filteredCount */}
           <BestOffer
             filteredCount={filteredCount}
-            columns={3}
+            columns={columns}
             selectedRegion={selectedRegion}
           />
           <CommonOffers
             columns={columns}
             selectedRegion={selectedRegion}
-            filteredCount={filteredCount} // <-- Ավելացնել սա
+            filteredCount={filteredCount}
           />
           <Pagination columns={columns} />
           <Footer columns={columns} />
@@ -98,7 +90,7 @@ const Home: React.FC<HomeProps> = ({ onLogout, userEmail }) => {
       <div className="p-5">
         <button
           onClick={onLogout}
-          className="absolute top-5 right-5 bg-red-500 text-white px-4 py-2 rounded"
+          className="absolute top-5 left-5 text-black px-4 py-2 rounded"
         >
           Logout
         </button>

@@ -25,7 +25,7 @@ const Header: React.FC = () => {
   };
 
   return (
-    <div className="grid grid-cols-[310px_240px_100px_100px_100px_349px_60px_30px_270px] h-[93.2px] relative">
+    <div className="grid grid-cols-[310px_240px_100px_100px_100px_349px_60px_30px_270px] h-[93.2px] relative ">
 
       {/* Logo */}
       <div className="flex justify-center items-center">

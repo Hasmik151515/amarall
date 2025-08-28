@@ -17,26 +17,48 @@ interface Offer {
 interface CommonOffersProps {
     columns: number;
     selectedRegion: string | null;
-    filteredCount: number; // Ավելացրու սա
+    filteredCount: number;
 }
 
 const CommonOffers: React.FC<CommonOffersProps> = ({ columns, selectedRegion, filteredCount }) => {
-    const gridCols = columns === 2 ? "grid-cols-[500px_500px]" : "grid-cols-[330px_330px_330px]";
+    const gridCols =
+        columns === 2 ? "grid-cols-[500px_500px]" : "grid-cols-[330px_330px_330px]";
 
     // Եթե filteredCount > 0, ամբողջ CommonOffers-ն անջատվում է
-    const containerStyle = filteredCount > 0 ? "opacity-0 pointer-events-none" : "opacity-100";
+    const containerStyle =
+        filteredCount > 0 ? "opacity-0 pointer-events-none" : "opacity-100";
+
+    // ✅ Position-ները ըստ column-ի
+    const positionStyle =
+        columns === 2
+            ? "top-[2000px] left-[450px]" // 🔹 փոխի ինչպես ուզում ես
+            : "top-[1600px] left-[450px]";
 
     return (
-        <div className={`absolute top-[1600px] left-[470px] w-[1020px] grid gap-4 ${gridCols} ${containerStyle}`}>
-            {commonOffers.map((offer: Offer, idx) => {
-                const style = !selectedRegion || offer.location === selectedRegion ? "opacity-100" : "opacity-0 pointer-events-none";
+        <div>
+            <p className="absolute top-[1560px] left-[450px] font-medium text-[16px]">
+                Common Offers
+            </p>
 
-                return (
-                    <div key={idx} className={style}>
-                        <BestOfferItem offer={offer} icons={icons} />
-                    </div>
-                );
-            })}
+            <div
+                className={`absolute w-[1020px] grid gap-4 ${gridCols} ${containerStyle} ${positionStyle}`}
+            >
+                {commonOffers.map((offer: Offer, idx) => {
+                    // ✅ 2 column դեպքում 9-րդը չերևա
+                    if (columns === 2 && idx === 8) return null;
+
+                    const style =
+                        !selectedRegion || offer.location === selectedRegion
+                            ? "opacity-100"
+                            : "opacity-0 pointer-events-none";
+
+                    return (
+                        <div key={idx} className={style}>
+                            <BestOfferItem offer={offer} icons={icons} />
+                        </div>
+                    );
+                })}
+            </div>
         </div>
     );
 };

@@ -38,8 +38,8 @@ const MaxPeople: React.FC<MaxPeopleProps> = ({
 
   return (
     <div>
-      <p className="text-[16px] font-medium mb-2 absolute top-[100px] left-[100px] w-[300px]">Max people count</p>
-      <div className="flex items-center gap-2 mb-4 absolute top-[150px] left-[100px]">
+      <p className="text-[16px] font-medium mb-2 absolute top-[580px] left-[120px] w-[300px]">Max people count</p>
+      <div className="flex items-center gap-2 mb-4 absolute top-[620px] left-[120px]">
         <button
           className="h-10 w-10 bg-gray-200 rounded-full flex justify-center items-center font-medium cursor-pointer"
           onClick={handleMinus}
@@ -64,8 +64,7 @@ const MaxPeople: React.FC<MaxPeopleProps> = ({
 
 
         {/* Display houses */}
-        <div className=" grid  grid-cols-[330px_330px_330px] absolute left-[430px] top-[-10px] h-[370px] gap-4" >
-          <p className="absolute top-[-70px] left-[10px] font-medium ">Best Offers</p>
+        <div className=" grid  grid-cols-[330px_330px_330px] absolute left-[450px] top-[300px] h-[370px] gap-4" >
           {displayItems.length > 0 ? (
             displayItems.map(item => (
               <div key={item.id} className="rounded-[10px] shadow-[4px_4px_10px_rgba(0,0,0,0.25)] relative w-full h-[370px]">
@@ -111,7 +110,7 @@ const MaxPeople: React.FC<MaxPeopleProps> = ({
               </div>
             ))
           ) : (
-            <p className="text-gray-500">No houses found</p>
+            <p className="text-gray-500"></p>
           )}
         </div >
       </div >

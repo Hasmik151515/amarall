@@ -35,7 +35,7 @@ const RegionFilter: React.FC<RegionFilterProps> = ({ selectedRegion, setSelected
   };
 
   return (
-    <div className="w-[278px] h-[1750px] p-5 ">
+    <div className="w-[278px] h-[1750px]  ">
       <p className="font-medium">Region</p>
       <div className="overflow-y-scroll h-[200px] grid grid-rows-[repeat(16,30px)] mt-5">
         {regions.map((region, idx) => (
