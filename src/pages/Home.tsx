@@ -16,6 +16,7 @@ import SearchResults from "../components/SearchResults";
 import SearchInput from "../components/SearchInput";
 import MaxPeople from "../components/MaxPeople";
 import PriceFilter from "../components/PriceFilter";
+import DisplayItems from "../components/DisplayItems";
 
 const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
   onLogout,
@@ -27,6 +28,7 @@ const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
   const [peopleCount, setPeopleCount] = useState<number>(0);
   const [filteredCount, setFilteredCount] = useState<number>(0);
   const [hideBestOffers, setHideBestOffers] = useState(false); // ✅ New state
+  const [selectedSet, setSelectedSet] = useState<number | null>(null);
 
   const navigate = useNavigate();
 
@@ -66,7 +68,11 @@ const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
             setPeopleCount={setPeopleCount}
             setFilteredCount={setFilteredCount}
           />
-
+          <DisplayItems
+            selectedSet={selectedSet}
+            setSelectedSet={setSelectedSet}
+            setHideBestOffers={setHideBestOffers}
+          />
           <MapCal />
           <HouseTypes />
           <Squareblock setColumns={setColumns} />
