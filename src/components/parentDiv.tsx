@@ -36,7 +36,7 @@ const ParentDiv: React.FC<ParentDivProps> = ({
         <Overnight setHideBestOffers={setHideBestOffers} />
         <RoomCount />
         {/* <Bathrooms /> */}
-        <PoolOptions />
+        <PoolOptions setHideBestOffers={setHideBestOffers} />
         <Advantages />
       </div>
 

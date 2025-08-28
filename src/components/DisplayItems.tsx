@@ -44,7 +44,7 @@ const DisplayItems: React.FC<DisplayItemsProps> = ({ selectedSet, setSelectedSet
                 {[1, 2, 3].map((num) => (
                     <button
                         key={num}
-                        className={`px-4 py-2 rounded-full border ${selectedSet === num ? "bg-black text-white" : "bg-gray-200"}`}
+                        className={`px-4 py-2 rounded-full border ${selectedSet === num ? "bg-black text-white" : "border border-grey-200"}`}
                         onClick={() => handleSetClick(num)}
                     >
                         {num}

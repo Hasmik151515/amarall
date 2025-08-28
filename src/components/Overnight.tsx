@@ -61,7 +61,7 @@ const Overnight: React.FC<OvernightProps> = ({ setHideBestOffers }) => {
             <button
               key={idx}
               onClick={() => setSelectedOption(option.label)}
-              className={`px-4 py-2 rounded-full border ${selectedOption === option.label ? "bg-black text-white" : "bg-gray-200"
+              className={`px-4 py-2 rounded-full border ${selectedOption === option.label ? "bg-black text-white" : "border border-grey-200"
                 }`}
             >
               {option.label}
