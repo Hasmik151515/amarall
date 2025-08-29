@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../firebase";
-
+import Calendar from "react-calendar";
+import "react-calendar/dist/Calendar.css";
 import ParentDiv from "../components/parentDiv";
 import MapCal from "../components/mapCal";
 import HouseTypes from "../components/HouseTypes";
@@ -74,6 +75,8 @@ const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
             setHideBestOffers={setHideBestOffers}
           />
           <MapCal />
+
+          <Calendar />
           <HouseTypes />
           <Squareblock setColumns={setColumns} />
 
