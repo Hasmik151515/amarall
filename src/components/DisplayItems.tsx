@@ -1,5 +1,5 @@
 import React from "react";
-import { items } from "../data/arajin";
+import { items1 } from "../data/arajin";
 import { items2 } from "../data/erkrord";
 import { items3 } from "../data/errord";
 import { icons } from "../data/icons";
@@ -17,7 +17,7 @@ interface Icons {
 }
 const DisplayItems: React.FC<DisplayItemsProps> = ({ selectedSet, setSelectedSet, setHideBestOffers }) => {
     const getCurrentItems = () => {
-        if (selectedSet === 1) return items;
+        if (selectedSet === 1) return items1;
         if (selectedSet === 2) return items2;
         if (selectedSet === 3) return items3;
         return [];

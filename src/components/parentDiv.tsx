@@ -4,7 +4,6 @@ import PriceFilter from "./PriceFilter";
 import MaxPeople from "./MaxPeople";
 import Overnight from "./Overnight";
 import RoomCount from "./RoomCount";
-// import Bathrooms from "./Bathrooms";
 import PoolOptions from "./PoolOptions";
 import Advantages from "./Advantages";
 import OffersList, { Offer } from "./OffersList";
@@ -15,7 +14,7 @@ interface ParentDivProps {
   searchResults?: Offer[];
   maxPeopleCount: number;
   setFilteredCount: React.Dispatch<React.SetStateAction<number>>;
-  setHideBestOffers: React.Dispatch<React.SetStateAction<boolean>>; // ✅ new prop
+  setHideBestOffers: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const ParentDiv: React.FC<ParentDivProps> = ({
@@ -34,8 +33,7 @@ const ParentDiv: React.FC<ParentDivProps> = ({
           setSelectedRegion={setSelectedRegion}
         />
         <Overnight setHideBestOffers={setHideBestOffers} />
-        <RoomCount />
-        {/* <Bathrooms /> */}
+        <RoomCount setHideBestOffers={setHideBestOffers} /> {/* ✅ փոխանցեցինք */}
         <PoolOptions setHideBestOffers={setHideBestOffers} />
         <Advantages />
       </div>

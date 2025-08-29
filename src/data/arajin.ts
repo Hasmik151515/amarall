@@ -1,5 +1,5 @@
 // search.ts
-export const items = [
+export const items1 = [
     {
         id: 1,
         image: "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1748801315957--0.14992298341305066image_optimized.webp&w=1920&q=75",
