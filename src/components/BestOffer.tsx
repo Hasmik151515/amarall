@@ -5,7 +5,7 @@ import BestOfferItem from "./BestOfferItem";
 
 interface Offer {
   id: number;
-  image: string;
+  image: string[]; // Changed from string to string[]
   location: string;
   people: number;
   hasGazar: boolean;
@@ -37,7 +37,7 @@ const BestOffer: React.FC<BestOfferProps> = ({
     <div className={`absolute top-[400px] left-[450px] w-[1020px] grid gap-[15px] ${gridCols} ${containerStyle}`}>
       {bestOffers.map((offer, idx) => {
         if (columns === 2 && idx === 8) return null;
-        return <BestOfferItem key={idx} offer={offer} icons={icons} />;
+        return <BestOfferItem key={offer.id} offer={offer} icons={icons} />;
       })}
     </div>
   );
