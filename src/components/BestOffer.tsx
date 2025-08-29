@@ -5,7 +5,7 @@ import BestOfferItem from "./BestOfferItem";
 
 interface Offer {
   id: number;
-  image: string[]; // Changed from string to string[]
+  image: string[];
   location: string;
   people: number;
   hasGazar: boolean;
@@ -16,25 +16,27 @@ interface Offer {
 
 interface BestOfferProps {
   columns: number;
-  selectedRegion: string | null;
+  selectedRegions: string[]; // <-- այստեղ պետք է լինի
   filteredCount: number;
   hideBestOffers: boolean;
 }
 
 const BestOffer: React.FC<BestOfferProps> = ({
   columns,
+  selectedRegions,
   filteredCount,
   hideBestOffers,
 }) => {
   const gridCols = columns === 2 ? "grid-cols-[500px_500px]" : "grid-cols-[330px_330px_330px]";
 
-  const containerStyle =
-    filteredCount > 0 || hideBestOffers
-      ? "opacity-0 pointer-events-none transition-opacity duration-500"
-      : "opacity-100 transition-opacity duration-500";
+  // եթե կա գոնե մեկ ընտրված region կամ filteredCount > 0 կամ hideBestOffers true է, անպետք է 0 անենք
+  const shouldHide = selectedRegions.length > 0 || filteredCount > 0 || hideBestOffers;
 
   return (
-    <div className={`absolute top-[400px] left-[450px] w-[1020px] grid gap-[15px] ${gridCols} ${containerStyle}`}>
+    <div
+      className={`absolute top-[400px] left-[450px] w-[1020px] grid gap-[15px] ${gridCols} transition-opacity duration-500`}
+      style={{ opacity: shouldHide ? 0 : 1, pointerEvents: shouldHide ? "none" : "auto" }}
+    >
       {bestOffers.map((offer, idx) => {
         if (columns === 2 && idx === 8) return null;
         return <BestOfferItem key={offer.id} offer={offer} icons={icons} />;

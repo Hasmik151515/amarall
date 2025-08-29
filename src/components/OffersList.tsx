@@ -1,59 +1,77 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { items } from "../data/search";
+import { icons } from "../data/icons";
 
 export interface Offer {
-    id: string;
+    id: number;
     image: string;
     location: string;
-    price: string;
     people: number;
+    hasGazar: boolean;
+    price: string | number;
+    class: string;
+    className: string;
 }
 
 interface OffersListProps {
-    selectedRegion: string | null;
+    selectedRegions: string[];
     searchResults?: Offer[];
 }
 
-const OffersList: React.FC<OffersListProps> = ({ selectedRegion, searchResults }) => {
-    const [offers, setOffers] = useState<Offer[]>([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        fetch("https://amaranoc4-default-rtdb.firebaseio.com/offers.json")
-            .then((res) => res.json())
-            .then((data) => {
-                const offersArray = data ? (Array.isArray(data) ? data : Object.values(data)) : [];
-                setOffers(offersArray as Offer[]);
-                setLoading(false);
-            })
-            .catch(() => {
-                setOffers([]);
-                setLoading(false);
-            });
-    }, []);
-
-    if (loading) return <p>Loading offers...</p>;
-
-    const dataToShow = searchResults || offers;
-
-    const filteredOffers = selectedRegion
-        ? dataToShow.filter((offer) => offer.location === selectedRegion)
-        : dataToShow;
+const OffersList: React.FC<OffersListProps> = ({ selectedRegions, searchResults }) => {
+    const filteredItems = selectedRegions.length
+        ? (searchResults ?? items).filter((item) => selectedRegions.includes(item.location))
+        : searchResults ?? items;
 
     return (
-        <div className="grid grid-cols-3 gap-4 mt-5">
-            {filteredOffers.map((offer) => (
-                <div key={offer.id} className="border rounded p-2 shadow">
+        <div className="grid  grid-cols-[330px_330px_330px] absolute left-[-40px] top-[200px] h-[370px] gap-4">
+            {filteredItems.map((item) => (
+                <div
+                    key={item.id}
+                    className="rounded-[10px] shadow-[4px_4px_10px_rgba(0,0,0,0.25)] relative w-full h-[370px] transition-opacity duration-500"
+                    style={{ opacity: selectedRegions.length > 0 ? 1 : 0 }}
+                >
                     <img
-                        src={offer.image}
-                        alt={offer.location}
-                        className="w-full h-40 object-cover rounded"
+                        className="h-[250px] w-full rounded-t-lg object-cover"
+                        src={item.image}
+                        alt={item.location}
                     />
-                    <p className="font-bold">{offer.location}</p>
-                    <p>{offer.people} people</p>
-                    <p>{offer.price}</p>
+
+                    {/* Favorites Heart */}
+                    <i
+                        className="fa-regular fa-heart absolute top-2 right-2 cursor-pointer text-2xl"
+                    ></i>
+
+                    {/* Տվյալների տեքստերը */}
+                    <img
+                        src={icons.location}
+                        className="absolute top-[260px] left-2 w-4 h-4"
+                        alt="location"
+                    />
+                    <span className="absolute top-[260px] left-10 font-medium">
+                        {item.location}
+                    </span>
+                    <img
+                        src={icons.users}
+                        className="absolute top-[290px] left-2 w-4 h-4"
+                        alt="users"
+                    />
+                    <span className="absolute top-[290px] left-10 font-medium">
+                        {item.people}
+                    </span>
+                    {item.hasGazar && (
+                        <img
+                            src={icons.gazaraguyn}
+                            className="absolute bottom-10 right-4 w-6 h-6"
+                            alt="gazar"
+                        />
+                    )}
+                    <img src={icons.pitak} className={item.className} alt="pitak" />
+                    <span className={item.class}>{item.price}</span>
                 </div>
             ))}
         </div>
+
     );
 };
 

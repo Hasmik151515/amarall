@@ -6,11 +6,14 @@ interface Region {
 }
 
 interface RegionFilterProps {
-  selectedRegion: string | null;
-  setSelectedRegion: (name: string | null) => void;
+  selectedRegions: string[];
+  setSelectedRegions: (names: string[]) => void;
 }
 
-const RegionFilter: React.FC<RegionFilterProps> = ({ selectedRegion, setSelectedRegion }) => {
+const RegionFilter: React.FC<RegionFilterProps> = ({
+  selectedRegions,
+  setSelectedRegions,
+}) => {
   const [regions, setRegions] = useState<Region[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -28,21 +31,25 @@ const RegionFilter: React.FC<RegionFilterProps> = ({ selectedRegion, setSelected
       });
   }, []);
 
-  if (loading) return <p>Loading regions...</p>;
+  if (loading) return <p>Լիցքավորում...</p>;
 
   const handleChange = (name: string) => {
-    setSelectedRegion(selectedRegion === name ? null : name);
+    if (selectedRegions.includes(name)) {
+      setSelectedRegions(selectedRegions.filter((r) => r !== name));
+    } else {
+      setSelectedRegions([...selectedRegions, name]);
+    }
   };
 
   return (
-    <div className="w-[278px] h-[1750px]  ">
-      <p className="font-medium">Region</p>
+    <div className="w-[278px] h-[1750px]">
+      <p className="font-medium">Regions</p>
       <div className="overflow-y-scroll h-[200px] grid grid-rows-[repeat(16,30px)] mt-5">
         {regions.map((region, idx) => (
           <label key={idx} className="flex items-center space-x-2">
             <input
               type="checkbox"
-              checked={selectedRegion === region.name}
+              checked={selectedRegions.includes(region.name)}
               onChange={() => handleChange(region.name)}
             />
             <span>{region.name}</span>

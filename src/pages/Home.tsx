@@ -22,12 +22,12 @@ const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
   onLogout,
   userEmail,
 }) => {
-  const [columns, setColumns] = useState<number>(3);
+  const [columns, setColumns] = useState(3);
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
+  const [selectedRegions, setSelectedRegions] = useState<string[]>([]);
   const [peopleCount, setPeopleCount] = useState<number>(0);
   const [filteredCount, setFilteredCount] = useState<number>(0);
-  const [hideBestOffers, setHideBestOffers] = useState(false); // ✅ New state
+  const [hideBestOffers, setHideBestOffers] = useState(false);
   const [selectedSet, setSelectedSet] = useState<number | null>(null);
 
   const navigate = useNavigate();
@@ -51,18 +51,16 @@ const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
         <SearchResults searchTerm={searchTerm} />
       ) : (
         <>
-          {/* Sidebar Filters */}
           <ParentDiv
-            selectedRegion={selectedRegion}
-            setSelectedRegion={setSelectedRegion}
+            selectedRegions={selectedRegions}
+            setSelectedRegions={setSelectedRegions}
             searchResults={undefined}
             maxPeopleCount={peopleCount}
             setFilteredCount={setFilteredCount}
-            setHideBestOffers={setHideBestOffers} // ✅ Pass down
+            setHideBestOffers={setHideBestOffers}
           />
 
           <PriceFilter setFilteredCount={setFilteredCount} />
-
           <MaxPeople
             peopleCount={peopleCount}
             setPeopleCount={setPeopleCount}
@@ -77,20 +75,20 @@ const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
           <HouseTypes />
           <Squareblock setColumns={setColumns} />
 
-          {/* BestOffer + CommonOffers */}
           <BestOffer
             columns={columns}
-            selectedRegion={selectedRegion}
+            selectedRegions={selectedRegions} // <-- այստեղ pass ենք անում ամբողջ array
             filteredCount={filteredCount}
-            hideBestOffers={hideBestOffers} // ✅ controlled by Overnight
+            hideBestOffers={hideBestOffers}
           />
+
           <CommonOffers
             columns={columns}
-            selectedRegion={selectedRegion}
+            selectedRegion={selectedRegions[0] ?? null}
             filteredCount={filteredCount}
-            hideBestOffers={hideBestOffers} // ✅ controlled by Overnight
-
+            hideBestOffers={hideBestOffers}
           />
+
 
           <Pagination columns={columns} />
           <Footer columns={columns} />
