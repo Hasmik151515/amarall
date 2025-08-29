@@ -1,12 +1,12 @@
 import React from "react";
 import { commonOffers } from "../data/offer";
 import { icons } from "../data/icons";
-import BestOfferItem from "./BestOfferItem";
+import CommonOffersItem from "./CommonOffersItem"; // Import the correct component
 
 interface Offer {
     id: number;
-    image: string;
-    location: string; // <-- օգտագործվում է որպես region
+    image: string | string[]; // Updated to handle both string and string[]
+    location: string;
     people: number;
     hasGazar: boolean;
     price: string;
@@ -18,25 +18,23 @@ interface CommonOffersProps {
     columns: number;
     selectedRegion: string | null;
     filteredCount: number;
-    hideBestOffers: boolean; // ✅ որպես prop փոխանցվում է
+    hideBestOffers: boolean;
 }
 
 const CommonOffers: React.FC<CommonOffersProps> = ({
     columns,
     selectedRegion,
     filteredCount,
-    hideBestOffers // ✅ ստանում ենք prop
+    hideBestOffers
 }) => {
     const gridCols =
         columns === 2 ? "grid-cols-[500px_500px]" : "grid-cols-[330px_330px_330px]";
 
-    // ✅ position-ները ըստ column-ի
     const positionStyle =
         columns === 2
             ? "top-[2000px] left-[450px]"
             : "top-[1600px] left-[450px]";
 
-    // ✅ opacity-ն նաև hideBestOffers-ի վրա հիմնված
     const containerStyle =
         filteredCount > 0 || hideBestOffers
             ? "opacity-0 pointer-events-none transition-opacity duration-500"
@@ -61,7 +59,8 @@ const CommonOffers: React.FC<CommonOffersProps> = ({
 
                     return (
                         <div key={idx} className={style}>
-                            <BestOfferItem offer={offer} icons={icons} />
+                            {/* Use CommonOffersItem instead of BestOfferItem */}
+                            <CommonOffersItem offer={offer} icons={icons} />
                         </div>
                     );
                 })}
