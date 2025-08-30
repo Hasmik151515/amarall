@@ -37,12 +37,10 @@ const OffersList: React.FC<OffersListProps> = ({ selectedRegions, searchResults 
                         alt={item.location}
                     />
 
-                    {/* Favorites Heart */}
                     <i
                         className="fa-regular fa-heart absolute top-2 right-2 cursor-pointer text-2xl"
                     ></i>
 
-                    {/* Տվյալների տեքստերը */}
                     <img
                         src={icons.location}
                         className="absolute top-[260px] left-2 w-4 h-4"

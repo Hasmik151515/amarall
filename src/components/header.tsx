@@ -52,7 +52,6 @@ const Header: React.FC = () => {
         <i className="fa-regular fa-user text-black"></i>
       </div>
 
-      {/* Heart icon + favorites count */}
       <div
         className="flex justify-center items-center relative cursor-pointer"
         onClick={() => navigate("/favorites")}

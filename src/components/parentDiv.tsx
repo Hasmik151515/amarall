@@ -27,7 +27,6 @@ const ParentDiv: React.FC<ParentDivProps> = ({
 }) => {
   return (
     <div className="flex gap-5">
-      {/* Sidebar */}
       <div className="h-[1600px] border border-gray-200 relative left-[100px] top-[30px] rounded-[20px] p-5 flex flex-col gap-5">
         <RegionFilter
           selectedRegions={selectedRegions}
@@ -39,7 +38,6 @@ const ParentDiv: React.FC<ParentDivProps> = ({
         <Advantages />
       </div>
 
-      {/* Offers */}
       <div className="flex-1 relative left-[150px] top-[120px]">
         <OffersList selectedRegions={selectedRegions} searchResults={searchResults} />
       </div>

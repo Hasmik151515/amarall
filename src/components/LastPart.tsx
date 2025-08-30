@@ -2,11 +2,10 @@ import React from "react";
 import verj from "../assets/verj.png";
 
 interface LastPartProps {
-  columns: number; // 2 կամ 3
+  columns: number;
 }
 
 const LastPart: React.FC<LastPartProps> = ({ columns }) => {
-  // 2 column-ի դեպքում top բարձրացնենք
   const topPosition = columns === 2 ? 3600 : 2900;
 
   return (

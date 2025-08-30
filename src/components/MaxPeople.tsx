@@ -29,9 +29,8 @@ const MaxPeople: React.FC<MaxPeopleProps> = ({
   };
 
   useEffect(() => {
-    // Ֆիլտր անել items-ը ըստ people <= peopleCount
     const filtered = items.filter(item => item.people <= peopleCount);
-    filtered.sort((a, b) => b.people - a.people); // մեծից փոքր
+    filtered.sort((a, b) => b.people - a.people);
     setDisplayItems(filtered);
     setFilteredCount(filtered.length);
   }, [peopleCount, setFilteredCount]);
@@ -63,7 +62,6 @@ const MaxPeople: React.FC<MaxPeopleProps> = ({
 
 
 
-        {/* Display houses */}
         <div className=" grid  grid-cols-[330px_330px_330px] absolute left-[450px] top-[300px] h-[370px] gap-4" >
           {displayItems.length > 0 ? (
             displayItems.map(item => (
@@ -73,12 +71,10 @@ const MaxPeople: React.FC<MaxPeopleProps> = ({
                   src={item.image}
                 />
 
-                {/* Favorites Heart (Placeholder, կարող ես անիմացիա ավելացնել) */}
                 < i
                   className={`fa-regular fa-heart absolute top-2 right-2 cursor-pointer text-2xl`}
                 ></i>
 
-                {/* Տվյալների տեքստերը */}
                 <img
                   src={icons.location}
                   className="absolute top-[260px] left-2 w-4 h-4"

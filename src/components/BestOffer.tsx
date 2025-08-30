@@ -16,7 +16,7 @@ interface Offer {
 
 interface BestOfferProps {
   columns: number;
-  selectedRegions: string[]; // <-- այստեղ պետք է լինի
+  selectedRegions: string[];
   filteredCount: number;
   hideBestOffers: boolean;
 }
@@ -29,7 +29,6 @@ const BestOffer: React.FC<BestOfferProps> = ({
 }) => {
   const gridCols = columns === 2 ? "grid-cols-[500px_500px]" : "grid-cols-[330px_330px_330px]";
 
-  // եթե կա գոնե մեկ ընտրված region կամ filteredCount > 0 կամ hideBestOffers true է, անպետք է 0 անենք
   const shouldHide = selectedRegions.length > 0 || filteredCount > 0 || hideBestOffers;
 
   return (

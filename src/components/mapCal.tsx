@@ -26,7 +26,6 @@ const MapCal: React.FC = () => {
         </div>
       </div>
 
-      {/* Map popup */}
       {isMapOpen && (
         <div className="absolute top-[180px] left-[450px] w-[400px] h-[300px] bg-white rounded-2xl shadow-lg z-50 p-4">
           <div className="flex justify-between items-center mb-2">
@@ -36,14 +35,12 @@ const MapCal: React.FC = () => {
             </button>
           </div>
           <div className="w-full h-[250px]  flex items-center justify-center">
-            {/* Map content */}
             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d195167.66663304486!2d44.32375556992945!3d40.15353600640724!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x406aa2dab8fc8b5b%3A0x3d1479ae87da526a!2z1LXWgNaH1aHVtg!5e0!3m2!1shy!2sam!4v1756504734840!5m2!1shy!2sam" className="w-[400px] h-[200px]" ></iframe>
           </div>
         </div >
       )
       }
 
-      {/* Calendar icon button */}
       <div
         className="absolute top-[120px] left-[570px] h-[45.2px] w-[45.2px] border rounded-[40px] grid justify-center items-center cursor-pointer"
         onClick={toggleCalendar}
@@ -51,7 +48,6 @@ const MapCal: React.FC = () => {
         <i className="fa-regular fa-calendar"></i>
       </div>
 
-      {/* Popup Calendar */}
       {
         isCalendarOpen && (
           <div className="absolute top-[180px] left-[450px] w-[400px] bg-white rounded-2xl shadow-lg z-50 p-4">

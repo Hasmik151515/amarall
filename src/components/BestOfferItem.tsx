@@ -1,4 +1,3 @@
-// components/BestOfferItem.tsx
 import React, { useState, useEffect } from "react";
 import { useFavoriteStore } from "../store/favoritesStore";
 import { Offer } from "../types/Offere";
@@ -20,11 +19,9 @@ const BestOfferItem: React.FC<BestOfferItemProps> = ({ offer, icons }) => {
   const offerIdStr = offer.id.toString();
   const isFavorite = favorites.includes(offerIdStr);
 
-  // Handle both string and string[] for image
   const images = Array.isArray(offer.image) ? offer.image : [offer.image];
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  // Auto-advance the slider every 5 seconds (only if multiple images)
   useEffect(() => {
     if (images.length <= 1) return;
 
@@ -55,7 +52,6 @@ const BestOfferItem: React.FC<BestOfferItemProps> = ({ offer, icons }) => {
 
   return (
     <div className="rounded-[10px] shadow-[4px_4px_10px_rgba(0,0,0,0.25)] relative w-full h-[370px] overflow-hidden">
-      {/* Image Slider */}
       <div className="relative h-[250px] w-full overflow-hidden">
         <img
           className="h-full w-full object-cover transition-opacity duration-500"
@@ -63,7 +59,6 @@ const BestOfferItem: React.FC<BestOfferItemProps> = ({ offer, icons }) => {
           alt={`${offer.location} - Image ${currentImageIndex + 1}`}
         />
 
-        {/* Navigation arrows (only show if multiple images) */}
         {images.length > 1 && (
           <>
             <button
@@ -93,7 +88,6 @@ const BestOfferItem: React.FC<BestOfferItemProps> = ({ offer, icons }) => {
           </>
         )}
 
-        {/* Image indicator dots */}
         {images.length > 1 && (
           <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-2">
             {images.map((_, index) => (
@@ -111,7 +105,6 @@ const BestOfferItem: React.FC<BestOfferItemProps> = ({ offer, icons }) => {
           </div>
         )}
 
-        {/* Image counter */}
         {images.length > 1 && (
           <div className="absolute top-2 left-2 bg-black/50 text-white text-xs px-2 py-1 rounded">
             {currentImageIndex + 1} / {images.length}
@@ -119,14 +112,12 @@ const BestOfferItem: React.FC<BestOfferItemProps> = ({ offer, icons }) => {
         )}
       </div>
 
-      {/* Favorites Heart */}
       <i
         className={`fa-heart absolute top-3 right-3 cursor-pointer text-2xl z-10 ${isFavorite ? "fa-solid text-red-500" : "fa-regular text-white"
           }`}
         onClick={() => toggleFavorite(offerIdStr)}
       ></i>
 
-      {/* Offer details */}
       <img src={icons.location} className="absolute top-[260px] left-2" alt="location" />
       <span className="absolute top-[260px] left-[40px] font-medium">{offer.location}</span>
 

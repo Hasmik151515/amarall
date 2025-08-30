@@ -34,8 +34,8 @@ const PoolOptions: React.FC<PoolOptionsProps> = ({ setHideBestOffers }) => {
                 setHideBestOffers(true);
                 break;
             case "All":
-                setCurrentItems([]); // մաքրում ենք items
-                setHideBestOffers(false); // նորից ցույց ենք տալիս BestOffers
+                setCurrentItems([]);
+                setHideBestOffers(false);
                 break;
             default:
                 setCurrentItems([]);
@@ -61,7 +61,6 @@ const PoolOptions: React.FC<PoolOptionsProps> = ({ setHideBestOffers }) => {
                 </div>
             </div>
 
-            {/* Pool items */}
             {currentItems.length > 0 && (
                 <div className="grid grid-cols-[330px_330px_330px] absolute left-[350px] top-[300px] h-[370px] gap-4">
                     {currentItems.map((item) => (

@@ -21,7 +21,6 @@ interface Icons {
     pitak: string;
 }
 
-// Props-ի interface
 interface CommonOffersItemProps {
     offer: Offer;
     icons: Icons;
@@ -32,11 +31,9 @@ const CommonOffersItem: React.FC<CommonOffersItemProps> = ({ offer, icons }) => 
     const offerIdStr = offer.id.toString();
     const isFavorite = favorites.includes(offerIdStr);
 
-    // Handle both string and string[] for image
     const images = Array.isArray(offer.image) ? offer.image : [offer.image];
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-    // Auto-advance the slider every 5 seconds (only if multiple images)
     useEffect(() => {
         if (images.length <= 1) return;
 
@@ -67,10 +64,9 @@ const CommonOffersItem: React.FC<CommonOffersItemProps> = ({ offer, icons }) => 
 
     return (
         <div
-            className={`h-[370px] w-[330px] rounded-[10px] shadow-md relative overflow-hidden ${isFavorite ? "border-2 border-red-500" : ""
+            className={`h-[370px]  rounded-[10px] shadow-md relative overflow-hidden ${isFavorite ? "border-2 border-red-500" : ""
                 }`}
         >
-            {/* Image Slider */}
             <div className="relative h-[250px] w-full overflow-hidden">
                 <img
                     src={images[currentImageIndex]}
@@ -78,7 +74,6 @@ const CommonOffersItem: React.FC<CommonOffersItemProps> = ({ offer, icons }) => 
                     alt={offer.location}
                 />
 
-                {/* Navigation arrows (only show if multiple images) */}
                 {images.length > 1 && (
                     <>
                         <button
@@ -108,7 +103,6 @@ const CommonOffersItem: React.FC<CommonOffersItemProps> = ({ offer, icons }) => 
                     </>
                 )}
 
-                {/* Image indicator dots */}
                 {images.length > 1 && (
                     <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-2">
                         {images.map((_, index) => (
@@ -126,7 +120,6 @@ const CommonOffersItem: React.FC<CommonOffersItemProps> = ({ offer, icons }) => 
                     </div>
                 )}
 
-                {/* Image counter */}
                 {images.length > 1 && (
                     <div className="absolute top-2 left-2 bg-black/50 text-white text-xs px-2 py-1 rounded">
                         {currentImageIndex + 1} / {images.length}
@@ -134,14 +127,12 @@ const CommonOffersItem: React.FC<CommonOffersItemProps> = ({ offer, icons }) => 
                 )}
             </div>
 
-            {/* Favorites Heart */}
             <i
                 className={`fa-heart absolute top-3 right-3 cursor-pointer text-2xl z-10 ${isFavorite ? "fa-solid text-red-500" : "fa-regular text-white"
                     }`}
                 onClick={() => toggleFavorite(offerIdStr)}
             ></i>
 
-            {/* Location */}
             <img
                 src={icons.location}
                 className="absolute top-[260px] left-2 w-4 h-4"
@@ -151,7 +142,6 @@ const CommonOffersItem: React.FC<CommonOffersItemProps> = ({ offer, icons }) => 
                 {offer.location}
             </span>
 
-            {/* People */}
             <img
                 src={icons.users}
                 className="absolute top-[290px] left-2 w-4 h-4"
@@ -161,7 +151,6 @@ const CommonOffersItem: React.FC<CommonOffersItemProps> = ({ offer, icons }) => 
                 {offer.people}
             </span>
 
-            {/* Gazar */}
             {offer.hasGazar && (
                 <img
                     src={icons.gazaraguyn}
@@ -170,7 +159,6 @@ const CommonOffersItem: React.FC<CommonOffersItemProps> = ({ offer, icons }) => 
                 />
             )}
 
-            {/* Price tag and price */}
             <img src={icons.pitak} className={offer.className} alt="pitak" />
             <span className={offer.class}>{offer.price}</span>
         </div>

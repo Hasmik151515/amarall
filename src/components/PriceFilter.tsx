@@ -1,4 +1,3 @@
-// PriceFilter.tsx
 import React, { useState, useEffect } from "react";
 import { items } from "../data/search";
 import { icons } from "../data/icons";
@@ -27,7 +26,7 @@ const PriceFilter: React.FC<PriceFilterProps> = ({ setFilteredCount }) => {
     });
 
     setDisplayItems(filtered);
-    setFilteredCount(filtered.length); // <-- այստեղ ենք փոխում filteredCount-ը
+    setFilteredCount(filtered.length);
   }, [minPrice, maxPrice, setFilteredCount]);
 
   return (
@@ -59,7 +58,6 @@ const PriceFilter: React.FC<PriceFilterProps> = ({ setFilteredCount }) => {
           />
         </div>
 
-        {/* Display filtered items */}
 
       </div >
 
@@ -73,12 +71,10 @@ const PriceFilter: React.FC<PriceFilterProps> = ({ setFilteredCount }) => {
                 src={item.image}
               />
 
-              {/* Favorites Heart (Placeholder, կարող ես անիմացիա ավելացնել) */}
               < i
                 className={`fa-regular fa-heart absolute top-2 right-2 cursor-pointer text-2xl`}
               ></i>
 
-              {/* Տվյալների տեքստերը */}
               <img
                 src={icons.location}
                 className="absolute top-[260px] left-2 w-4 h-4"

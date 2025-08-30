@@ -1,11 +1,11 @@
 import React from "react";
 import { commonOffers } from "../data/offer";
 import { icons } from "../data/icons";
-import CommonOffersItem from "./CommonOffersItem"; // Import the correct component
+import CommonOffersItem from "./CommonOffersItem";
 
 interface Offer {
     id: number;
-    image: string | string[]; // Updated to handle both string and string[]
+    image: string | string[];
     location: string;
     people: number;
     hasGazar: boolean;
@@ -59,7 +59,6 @@ const CommonOffers: React.FC<CommonOffersProps> = ({
 
                     return (
                         <div key={idx} className={style}>
-                            {/* Use CommonOffersItem instead of BestOfferItem */}
                             <CommonOffersItem offer={offer} icons={icons} />
                         </div>
                     );

@@ -13,7 +13,7 @@ type RoomOption = {
 };
 
 interface RoomCountProps {
-    setHideBestOffers: React.Dispatch<React.SetStateAction<boolean>>; // ✅ ավելացրինք
+    setHideBestOffers: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const RoomCount: React.FC<RoomCountProps> = ({ setHideBestOffers }) => {
@@ -47,7 +47,7 @@ const RoomCount: React.FC<RoomCountProps> = ({ setHideBestOffers }) => {
 
     const handleClick = (label: string) => {
         setSelectedOption(label);
-        setHideBestOffers(true); // ✅ սենց արդեն BestOffers–ը կթաքցվի
+        setHideBestOffers(true);
 
         switch (label) {
             case "1":
@@ -106,12 +106,10 @@ const RoomCount: React.FC<RoomCountProps> = ({ setHideBestOffers }) => {
                             src={item.image}
                         />
 
-                        {/* Favorites Heart (Placeholder, կարող ես անիմացիա ավելացնել) */}
                         < i
                             className={`fa-regular fa-heart absolute top-2 right-2 cursor-pointer text-2xl`}
                         ></i>
 
-                        {/* Տվյալների տեքստերը */}
                         <img
                             src={icons.location}
                             className="absolute top-[260px] left-2 w-4 h-4"

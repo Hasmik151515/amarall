@@ -7,7 +7,7 @@ interface Page {
 }
 
 interface PaginationProps {
-  columns: number; // 2 կամ 3
+  columns: number;
 }
 
 const Pagination: React.FC<PaginationProps> = ({ columns }) => {
@@ -34,7 +34,6 @@ const Pagination: React.FC<PaginationProps> = ({ columns }) => {
   if (loading) return <p>Loading pages...</p>;
   if (error) return <p>Error: {error}</p>;
 
-  // Շատ պարզ տարբերակ՝ top-ի արժեքը ըստ columns
   const topPosition = columns === 2 ? 3600 : 2850;
 
   return (
