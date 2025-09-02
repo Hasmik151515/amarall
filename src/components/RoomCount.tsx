@@ -14,6 +14,8 @@ type RoomOption = {
 
 interface RoomCountProps {
     setHideBestOffers: React.Dispatch<React.SetStateAction<boolean>>;
+    isActive: boolean;
+    onActivate: () => void;
 }
 
 const RoomCount: React.FC<RoomCountProps> = ({ setHideBestOffers }) => {

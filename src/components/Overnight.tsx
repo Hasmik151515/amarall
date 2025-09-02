@@ -12,8 +12,11 @@ interface Icons {
   gazaraguyn: string;
   pitak: string;
 }
+
 interface OvernightProps {
   setHideBestOffers: React.Dispatch<React.SetStateAction<boolean>>;
+  isActive: boolean;
+  onActivate: () => void;
 }
 
 const Overnight: React.FC<OvernightProps> = ({ setHideBestOffers }) => {

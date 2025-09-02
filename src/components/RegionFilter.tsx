@@ -8,11 +8,14 @@ interface Region {
 interface RegionFilterProps {
   selectedRegions: string[];
   setSelectedRegions: (names: string[]) => void;
+  isActive: boolean;
+  onActivate: () => void;
 }
 
 const RegionFilter: React.FC<RegionFilterProps> = ({
   selectedRegions,
   setSelectedRegions,
+
 }) => {
   const [regions, setRegions] = useState<Region[]>([]);
   const [loading, setLoading] = useState(true);
@@ -30,8 +33,6 @@ const RegionFilter: React.FC<RegionFilterProps> = ({
         setLoading(false);
       });
   }, []);
-
-  if (loading) return <p>Լիցքավորում...</p>;
 
   const handleChange = (name: string) => {
     if (selectedRegions.includes(name)) {

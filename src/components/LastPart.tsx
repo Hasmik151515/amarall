@@ -6,7 +6,7 @@ interface LastPartProps {
 }
 
 const LastPart: React.FC<LastPartProps> = ({ columns }) => {
-  const topPosition = columns === 2 ? 3600 : 2900;
+  const topPosition = columns === 2 ? 2100 : 1350;
 
   return (
     <div>

@@ -9,7 +9,9 @@ import Header from "./components/header";
 import GroupChat from "./components/GroupChat";
 import Group from "./components/Group";
 import Favorites from "./pages/Favorites";
-
+import Sales from "./pages/Sales";
+import Services from "./pages/Services";
+import AboutUs from "./pages/AboutUs";
 import "./index.css";
 import "./App.css";
 
@@ -102,7 +104,39 @@ export default function App(): ReactElement {
           }
         />
 
-        <Route path="/favorites" element={<Favorites />} />
+        <Route
+          path="/sales"
+          element={
+            isLoggedIn && userEmail ? (
+              <Sales onLogout={handleLogout} userEmail={userEmail} />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+
+        <Route
+          path="/services"
+          element={
+            isLoggedIn && userEmail ? (
+              <Services onLogout={handleLogout} userEmail={userEmail} />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+
+        <Route
+          path="/about-us"
+          element={
+            isLoggedIn && userEmail ? (
+              <AboutUs onLogout={handleLogout} userEmail={userEmail} />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+
       </Routes>
 
       <Group />

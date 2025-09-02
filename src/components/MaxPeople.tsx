@@ -58,11 +58,11 @@ const MaxPeople: React.FC<MaxPeopleProps> = ({
           +
         </button>
       </div>
-      < div className=" w-full border rounded-lg  bg-white absolute " >
+      < div className=" w-full rounded-lg  bg-white absolute top-[400px] left-[0px]" >
 
 
 
-        <div className=" grid  grid-cols-[330px_330px_330px] absolute left-[450px] top-[300px] h-[370px] gap-4" >
+        <div className=" grid  grid-cols-[330px_330px_330px] absolute left-[450px] top-[0px] h-[370px] gap-4" >
           {displayItems.length > 0 ? (
             displayItems.map(item => (
               <div key={item.id} className="rounded-[10px] shadow-[4px_4px_10px_rgba(0,0,0,0.25)] relative w-full h-[370px]">

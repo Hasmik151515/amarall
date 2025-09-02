@@ -99,7 +99,7 @@ const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
       <div className="p-5">
         <button
           onClick={onLogout}
-          className="absolute top-5 left-5 text-black px-4 py-2 rounded"
+          className="absolute top-2100 left-5 text-black px-4 py-2 rounded"
         >
           Logout
         </button>

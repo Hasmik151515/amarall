@@ -7,6 +7,8 @@ import { icons } from "../data/icons";
 
 interface PoolOptionsProps {
     setHideBestOffers: React.Dispatch<React.SetStateAction<boolean>>;
+    isActive: boolean;
+    onActivate: () => void;
 }
 
 const PoolOptions: React.FC<PoolOptionsProps> = ({ setHideBestOffers }) => {

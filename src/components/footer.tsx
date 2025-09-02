@@ -6,7 +6,7 @@ interface FooterProps {
 }
 
 const Footer: React.FC<FooterProps> = ({ columns }) => {
-  const topPosition = columns === 2 ? 3600 : 1350;
+  const topPosition = columns === 2 ? 2100 : 1350;
 
   return (
     <div className="relative h-[600px] w-[1550px]" style={{ top: `${topPosition}px` }}>
