@@ -3,13 +3,13 @@ import { Link } from "react-router-dom";
 
 const Group: React.FC = () => {
   return (
-     
-<div>
-      
-     <Link to="/group" className="text-orange-400 underline relative top-[400px]">
+
+    <div>
+
+      <Link to="/group" className="text-gray-500 underline relative top-[100px]">
         Գնալ Group Chat
       </Link>
-   </div>
+    </div>
   );
 };
 

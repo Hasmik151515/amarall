@@ -17,6 +17,7 @@ import SearchInput from "../components/SearchInput";
 import MaxPeople from "../components/MaxPeople";
 import PriceFilter from "../components/PriceFilter";
 import DisplayItems from "../components/DisplayItems";
+import OfferCard from "../components/OfferCard";
 
 const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
   onLogout,
@@ -93,6 +94,7 @@ const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
           <Pagination columns={columns} />
           <Footer columns={columns} />
           <LastPart columns={columns} />
+
         </>
       )}
 

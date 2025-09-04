@@ -53,7 +53,7 @@ const RegionFilter: React.FC<RegionFilterProps> = ({
               checked={selectedRegions.includes(region.name)}
               onChange={() => handleChange(region.name)}
             />
-            <span>{region.name}</span>
+            <span className="text-gray-600">{region.name}</span>
           </label>
         ))}
       </div>

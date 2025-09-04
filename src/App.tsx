@@ -11,6 +11,8 @@ import Group from "./components/Group";
 import Favorites from "./pages/Favorites";
 import Sales from "./pages/Sales";
 import Services from "./pages/Services";
+import OfferCard from "./components/OfferCard";
+
 import AboutUs from "./pages/AboutUs";
 import "./index.css";
 import "./App.css";
@@ -140,6 +142,7 @@ export default function App(): ReactElement {
       </Routes>
 
       <Group />
+
     </>
   );
 }

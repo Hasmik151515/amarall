@@ -61,7 +61,7 @@ const BestOfferItem: React.FC<BestOfferItemProps> = ({ offer, icons }) => {
 
         {images.length > 1 && (
           <>
-            <button
+            {/* <button
               className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/70 rounded-full p-1 hover:bg-white transition-colors"
               onClick={(e) => {
                 e.stopPropagation();
@@ -84,7 +84,7 @@ const BestOfferItem: React.FC<BestOfferItemProps> = ({ offer, icons }) => {
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
               </svg>
-            </button>
+            </button> */}
           </>
         )}
 
@@ -104,12 +104,12 @@ const BestOfferItem: React.FC<BestOfferItemProps> = ({ offer, icons }) => {
             ))}
           </div>
         )}
-
+        {/* 
         {images.length > 1 && (
           <div className="absolute top-2 left-2 bg-black/50 text-white text-xs px-2 py-1 rounded">
             {currentImageIndex + 1} / {images.length}
           </div>
-        )}
+        )} */}
       </div>
 
       <i
