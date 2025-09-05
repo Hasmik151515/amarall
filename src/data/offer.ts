@@ -168,7 +168,9 @@ export const bestOffers = [
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1755689492220--0.8594433922585336image_optimized.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1755689492227--0.5477750365770424image_optimized.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1748801315984--0.16838895542731325image_optimized.webp&w=1920&q=75",
-            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1755689492234--0.9845790155099907image_optimized.webp&w=1920&q=75"
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1755689492234--0.9845790155099907image_optimized.webp&w=1920&q=75",
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1748801316025--0.6335072687208483image_optimized.webp&w=1920&q=75"
+
         ],
         people: 25,
         hasGazar: true,
@@ -176,6 +178,13 @@ export const bestOffers = [
         className: "absolute top-[330px] left-[5px]",
         class: "absolute top-[335px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
         classtwo: "absolute top-[25px] text-[22px]  leading-[28px] font-normal tracking-normal text-orange-400 font-impact  ",
+        overnight: "yes",
+        night: 9,
+        count: 3,
+        bathroom: "3+",
+        Pool: 'closed',
+        Code: "AM142"
+
 
     },
     {
@@ -185,9 +194,13 @@ export const bestOffers = [
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1753697519160--0.36538669382853484image_optimized.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1753697519352--0.8706588573375771image_optimized.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1753697519318--0.6018363399057722image_optimized.webp&w=1920&q=75",
-            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1712567462741--0.9299629007114927image.webp&w=1920&q=75"
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1712567462741--0.9299629007114927image.webp&w=1920&q=75",
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1753697519160--0.36538669382853484image_optimized.webp&w=1920&q=75",
+
         ],
         location: "Ohanavan",
+        classtwo: "absolute top-[25px] text-[22px]  leading-[28px] font-normal tracking-normal text-orange-400 font-impact  ",
+
         people: 40,
         hasGazar: false,
         price: "80,000 Դ",
@@ -202,9 +215,13 @@ export const bestOffers = [
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1721211857633--0.9170065204613804image.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1721211857635--0.22340383112106754image.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1721211857635--0.22340383112106754image.webp&w=1920&q=75",
-            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1721211857645--0.5424957472129248image.webp&w=1920&q=75"
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1721211857645--0.5424957472129248image.webp&w=1920&q=75",
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1721211857633--0.9170065204613804image.webp&w=1920&q=75",
+
         ],
         location: "Ohanavan",
+        classtwo: "absolute top-[25px] text-[22px]  leading-[28px] font-normal tracking-normal text-orange-400 font-impact  ",
+
         people: 30,
         hasGazar: true,
         price: "100,000 Դ",
@@ -219,9 +236,13 @@ export const bestOffers = [
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1755770071187--0.2999522892603934image_optimized.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1755770071203--0.24664246655618238image_optimized.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1755770071225--0.96379989633345image_optimized.webp&w=1920&q=75",
-            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1755770071349--0.8018570775855058image_optimized.webp&w=1920&q=75"
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1755770071349--0.8018570775855058image_optimized.webp&w=1920&q=75",
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1755770071187--0.2999522892603934image_optimized.webp&w=1920&q=75",
+
         ],
         location: "Yerevan",
+        classtwo: "absolute top-[25px] text-[22px]  leading-[28px] font-normal tracking-normal text-orange-400 font-impact  ",
+
         people: 12,
         hasGazar: false,
         price: "140,000 Դ",
@@ -236,13 +257,17 @@ export const bestOffers = [
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2Fcompressed_images%2Fcompressed_1746091140887--0.03968590752905832image.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1746091140931--0.24739792592249477image_optimized.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1746091140958--0.24657965189977804image_optimized.webp&w=1920&q=75",
-            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1746091141005--0.9778768940984812image_optimized.webp&w=1920&q=75"
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1746091141005--0.9778768940984812image_optimized.webp&w=1920&q=75",
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2Fcompressed_images%2Fcompressed_1746091140887--0.03968590752905832image.webp&w=1920&q=75",
+
         ],
         location: "Tsaghkadzor",
         people: 20,
         hasGazar: false,
         price: "150,000 Դ",
         className: "relative top-[75px] left-[5px]",
+        classtwo: "absolute top-[25px] text-[22px]  leading-[28px] font-normal tracking-normal text-orange-400 font-impact  ",
+
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
 
     },
@@ -253,11 +278,15 @@ export const bestOffers = [
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1705829500856--0.9156560389221753image.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1749128688989--0.9548438418603717image_optimized.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1749128689009--0.2140564679576129image_optimized.webp&w=1920&q=75",
-            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1749128689645--0.45666789728980683image_optimized.webp&w=1920&q=75"
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1749128689645--0.45666789728980683image_optimized.webp&w=1920&q=75",
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1705829500856--0.9156560389221753image.webp&w=1920&q=75",
+
         ],
         location: "Tsaghkadzor",
         people: 15,
         hasGazar: false,
+        classtwo: "absolute top-[25px] text-[22px]  leading-[28px] font-normal tracking-normal text-orange-400 font-impact  ",
+
         price: "80,000 Դ",
         className: "relative top-[75px] left-[5px]",
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
@@ -270,11 +299,15 @@ export const bestOffers = [
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1724662622992--0.48024857408928456image.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1724662623015--0.48796379090097797image.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1724662623017--0.6426911557507353image.webp&w=1920&q=75",
-            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1724662623017--0.6426911557507353image.webp&w=1920&q=75"
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1724662623017--0.6426911557507353image.webp&w=1920&q=75",
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1724662622992--0.48024857408928456image.webp&w=1920&q=75",
+
         ],
         location: "Hrazdan",
         people: 24,
         hasGazar: false,
+        classtwo: "absolute top-[25px] text-[22px]  leading-[28px] font-normal tracking-normal text-orange-400 font-impact  ",
+
         price: "150,000 Դ",
         className: "relative top-[75px] left-[5px]",
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
@@ -287,10 +320,14 @@ export const bestOffers = [
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1746091956940--0.06433901863412572image_optimized.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1746091956962--0.47039403780105604image_optimized.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1746091956977--0.32614302722480004image_optimized.webp&w=1920&q=75",
-            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1746091956981--0.9122259096254013image_optimized.webp&w=1920&q=75"
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1746091956981--0.9122259096254013image_optimized.webp&w=1920&q=75",
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1746091956940--0.06433901863412572image_optimized.webp&w=1920&q=75",
+
         ],
         location: "Tsaghkadzor",
         people: 20,
+        classtwo: "absolute top-[25px] text-[22px]  leading-[28px] font-normal tracking-normal text-orange-400 font-impact  ",
+
         hasGazar: true,
         price: "90,000 Դ",
         className: "relative top-[75px] left-[5px]",
@@ -304,8 +341,12 @@ export const bestOffers = [
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1718624004083--0.724493419086589image.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1712326262418--0.2228210355979272image.webp&w=1920&q=75",
             "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1712326262412--0.25440242535580326image.webp&w=1920&q=75",
-            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1712326262438--0.2809146137889127image.webp&w=1920&q=75"
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1712326262438--0.2809146137889127image.webp&w=1920&q=75",
+            "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1718624004083--0.724493419086589image.webp&w=1920&q=75",
+
         ],
+        classtwo: "absolute top-[25px] text-[22px]  leading-[28px] font-normal tracking-normal text-orange-400 font-impact  ",
+
         location: "Nor Gadzan",
         people: 25,
         hasGazar: true,

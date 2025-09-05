@@ -3,6 +3,11 @@ import React, { useState, useEffect } from "react";
 import { bestOffers } from "../data/offer";
 import { icons } from "../data/icons";
 import BestOfferItem from "./BestOfferItem";
+import Calendar from "react-calendar";
+import "react-calendar/dist/Calendar.css";
+
+type ValuePiece = Date | null;
+type Value = ValuePiece | [ValuePiece, ValuePiece];
 
 interface Offer {
     id: number;
@@ -16,6 +21,12 @@ interface Offer {
 }
 
 const OfferDetail: React.FC = () => {
+    const [isMapOpen, setIsMapOpen] = useState(false);
+    const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+    const [date, setDate] = useState<Value>(new Date());
+
+    const toggleMap = () => setIsMapOpen(!isMapOpen);
+    const toggleCalendar = () => setIsCalendarOpen(!isCalendarOpen);
     const { id } = useParams<{ id: string }>();
     const offer = bestOffers.find((o) => o.id === Number(id));
     const [currency, setCurrency] = useState<"AMD" | "USD" | "EUR" | "RUB">("AMD");
@@ -94,8 +105,73 @@ const OfferDetail: React.FC = () => {
             </div >
 
 
+            <div className="grid grid-cols-[810px_610px] gap-2 relative left-[60px] top-[100px] ">
+                {/* Առաջին նկար */}
+                <div>
+                    <img
+                        src={offer.image[0]}
+                        alt="Main"
+                        className="w-full h-full object-cover rounded-lg"
+                    />
+                </div>
 
-        </div >
+                {/* Մնացած 4 նկարները */}
+                <div className="grid grid-cols-2 grid-rows-2 gap-2">
+                    {offer.image.slice(1, 5).map((img, idx) => (
+                        <img
+                            key={idx}
+                            src={img}
+                            alt={`Preview ${idx + 1}`}
+                            className="w-full h-full object-cover rounded-lg"
+                        />
+                    ))}
+                </div>
+            </div>
+
+            <div className="grid grid-cols-[750px_600px] gap-[10px]">
+                <div className="h-[450px] w-[710px] border border-black rounded-[20px] relative top-[120px] left-[60px] p-9 ">
+                    <span className="font-medium text-[17px]">About offer</span>
+                    <i className="fa-solid fa-hashtag text-orange-400 absolute top-[70px] left-[35px]"></i>
+                    <span className="font-normal text-[14px] absolute top-[68px] left-[60px] ">Code</span>
+                    <img className="absolute top-[95px] left-[32px]" src={icons.location} alt=" location" />
+                    < span className="font-normal text-[14px] absolute left-[60px] top-[95px] ">  Address</span>
+                    < p className="font-normal text-[14px] "></p>
+                    < p className="font-normal text-[14px] "></p>
+                    < p className="font-normal text-[14px] "></p>
+                    < p className="font-normal text-[14px] "></p>
+                    < p className="font-normal text-[14px] "></p>
+                    <img className="absolute top-[130px] left-[30px] h-[300px] w-[670px]" src={icons.prod} alt="" />
+                </div>
+                <div className="relative top-[120px] left-[30px] w-[700px] bg-white rounded-2xl shadow-lg z-50 p-4">
+                    <div className="flex justify-between items-center mb-3">
+                        <h2 className="text-lg font-bold">Choose the days you want</h2>
+                        <button onClick={toggleCalendar} className="text-gray-600 hover:text-orange-400">
+                            ✕
+                        </button>
+                    </div>
+
+                    <Calendar
+                        onChange={setDate}
+                        value={date}
+                        calendarType="gregory"
+                        prev2Label={null}
+                        next2Label={null}
+                        className="w-full"
+                    />
+
+                    <div className="flex justify-between items-center mt-4">
+                        <span className="text-gray-700">
+                            Selected:{" "}
+                            {Array.isArray(date)
+                                ? `${date[0]?.toDateString()} - ${date[1]?.toDateString()}`
+                                : date?.toDateString()}
+                        </span>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
     );
 };
 
