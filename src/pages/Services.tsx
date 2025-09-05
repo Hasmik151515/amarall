@@ -8,6 +8,8 @@ import Technics from "../components/Technics";
 import Daily from "../components/Daily";
 import Shooting from "../components/Shooting";
 import Transfer from "../components/Transfer";
+import Footertree from "../components/footertree";
+import LastParttree from "../components/LastParttree";
 
 interface ServicesProps {
     onLogout: () => void;
@@ -45,6 +47,8 @@ const Services: React.FC<ServicesProps> = ({ onLogout, userEmail }) => {
             <div className="mt-10">
                 {ActiveComponent && <ActiveComponent />}
             </div>
+            <Footertree />
+            <LastParttree />
         </div>
     );
 };

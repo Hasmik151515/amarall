@@ -12,7 +12,7 @@ import Favorites from "./pages/Favorites";
 import Sales from "./pages/Sales";
 import Services from "./pages/Services";
 import OfferCard from "./components/OfferCard";
-
+import OfferDetail from "./components/OfferDetail";
 import AboutUs from "./pages/AboutUs";
 import "./index.css";
 import "./App.css";
@@ -138,6 +138,7 @@ export default function App(): ReactElement {
             )
           }
         />
+        <Route path="/offer/:id" element={<OfferDetail />} /> {/* նոր էջ */}
 
       </Routes>
 

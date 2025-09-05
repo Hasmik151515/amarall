@@ -68,7 +68,7 @@ const ServiceTypesList: React.FC<ServiceTypesListProps> = ({
     activeCategory,
 }) => {
     return (
-        <div className="relative top-[30px] left-[70px] h-[100px] w-[1410px] border-t border-b border-[#E5E7EB] flex overflow-x-auto whitespace-nowrap gap-[220px] right-[70px] scrollbar-none">
+        <div className="relative top-[30px] left-[70px] h-[100px] w-[1410px] border-t border-b border-[#E5E7EB] flex overflow-x-auto whitespace-nowrap gap-[200px] right-[70px] scrollbar-none">
             {serviceTypes.map((service, index) => (
                 <div
                     key={index}

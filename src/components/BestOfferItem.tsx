@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useFavoriteStore } from "../store/favoritesStore";
 import { Offer } from "../types/Offere";
-
+import { useNavigate } from "react-router-dom";
 interface Icons {
   location: string;
   users: string;
@@ -18,7 +18,7 @@ const BestOfferItem: React.FC<BestOfferItemProps> = ({ offer, icons }) => {
   const { favorites, toggleFavorite } = useFavoriteStore();
   const offerIdStr = offer.id.toString();
   const isFavorite = favorites.includes(offerIdStr);
-
+  const navigate = useNavigate();
   const images = Array.isArray(offer.image) ? offer.image : [offer.image];
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -51,7 +51,9 @@ const BestOfferItem: React.FC<BestOfferItemProps> = ({ offer, icons }) => {
   };
 
   return (
-    <div className="rounded-[10px] shadow-[4px_4px_10px_rgba(0,0,0,0.25)] relative w-full h-[370px] overflow-hidden">
+    <div className="rounded-[10px] shadow-[4px_4px_10px_rgba(0,0,0,0.25)] relative w-full h-[370px] overflow-hidden"
+      onClick={() => navigate(`/offer/${offer.id}`)}
+    >
       <div className="relative h-[250px] w-full overflow-hidden">
         <img
           className="h-full w-full object-cover transition-opacity duration-500"
@@ -124,13 +126,15 @@ const BestOfferItem: React.FC<BestOfferItemProps> = ({ offer, icons }) => {
       <img src={icons.users} className="absolute top-[260px] left-[160px]" alt="users" />
       <span className="absolute top-[260px] left-[190px] font-medium">{offer.people}</span>
 
-      {offer.hasGazar && (
-        <img src={icons.gazaraguyn} className="absolute top-[250px] right-[10px]" alt="gazaraguyn" />
-      )}
+      {
+        offer.hasGazar && (
+          <img src={icons.gazaraguyn} className="absolute top-[250px] right-[10px]" alt="gazaraguyn" />
+        )
+      }
 
       <img src={icons.pitak} className={offer.className} alt="pitak" />
       <span className={offer.class}>{offer.price}</span>
-    </div>
+    </div >
   );
 };
 

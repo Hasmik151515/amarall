@@ -15,6 +15,7 @@ export const commonOffers = [
         price: "55,000 Դ",
         className: "absolute top-[330px] left-[5px]",
         class: "absolute top-[335px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
+        classtwo: "absolute top-[335px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
 
     },
     {
@@ -174,6 +175,8 @@ export const bestOffers = [
         price: "90,000 Դ",
         className: "absolute top-[330px] left-[5px]",
         class: "absolute top-[335px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
+        classtwo: "absolute top-[25px] text-[22px]  leading-[28px] font-normal tracking-normal text-orange-400 font-impact  ",
+
     },
     {
         id: 2,

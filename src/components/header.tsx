@@ -99,7 +99,9 @@ const Header: React.FC = () => {
         {headerContent}
       </div>
 
-      <div className="relative">{headerContent}</div>
+      {/* Նորմալ header content */}
+      <div className="relative z-40">{headerContent}</div>
+
     </>
   );
 };

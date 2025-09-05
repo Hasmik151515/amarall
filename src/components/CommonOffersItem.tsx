@@ -74,7 +74,7 @@ const CommonOffersItem: React.FC<CommonOffersItemProps> = ({ offer, icons }) => 
                     alt={offer.location}
                 />
 
-                {images.length > 1 && (
+                {/* {images.length > 1 && (
                     <>
                         <button
                             className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/70 rounded-full p-1 hover:bg-white transition-colors"
@@ -101,7 +101,7 @@ const CommonOffersItem: React.FC<CommonOffersItemProps> = ({ offer, icons }) => 
                             </svg>
                         </button>
                     </>
-                )}
+                )} */}
 
                 {images.length > 1 && (
                     <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-2">
@@ -119,12 +119,12 @@ const CommonOffersItem: React.FC<CommonOffersItemProps> = ({ offer, icons }) => 
                         ))}
                     </div>
                 )}
-
+                {/* 
                 {images.length > 1 && (
                     <div className="absolute top-2 left-2 bg-black/50 text-white text-xs px-2 py-1 rounded">
                         {currentImageIndex + 1} / {images.length}
                     </div>
-                )}
+                )} */}
             </div>
 
             <i
