@@ -1,12 +1,50 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import ServiceTypesList from "../components/ServiceTypesList";
+import Proffesion from "../components/Proffesion";
 
-const Services: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
-}) => {
+import Show from "../components/Show";
+import Event from "../components/Event";
+import Technics from "../components/Technics";
+import Daily from "../components/Daily";
+import Shooting from "../components/Shooting";
+import Transfer from "../components/Transfer";
 
+interface ServicesProps {
+    onLogout: () => void;
+    userEmail: string | null;
+}
+
+const serviceComponents: Record<string, React.FC> = {
+    Service: Proffesion, // Service category → Proffesion
+    Show,
+    Event,
+    Technics,
+    "Daily rental property": Daily,
+    Shooting,
+    Transfer,
+};
+
+const Services: React.FC<ServicesProps> = ({ onLogout, userEmail }) => {
+    // 👉 Default active category = "Service"
+    const [activeCategory, setActiveCategory] = useState<string>("Service");
+
+    const ActiveComponent = activeCategory ? serviceComponents[activeCategory] : null;
 
     return (
         <div>
+            {/* Logout */}
 
+
+            {/* Category icons */}
+            <ServiceTypesList
+                setActiveCategory={setActiveCategory}
+                activeCategory={activeCategory}
+            />
+
+            {/* Render active category */}
+            <div className="mt-10">
+                {ActiveComponent && <ActiveComponent />}
+            </div>
         </div>
     );
 };
