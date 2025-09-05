@@ -10,6 +10,20 @@ export interface ShowType {
 
 export const showData: ShowType[] = [
     {
+        image: "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1724333364490--0.6874775885987816image.webp&w=1920&q=75",
+        title: "DJ",
+        description: "The stars of our events are the DJs who create a unique atmosphere and entertainment. The DJs of Amaranoc.am master their musical repertoire, which can satisfy every",
+        price: "50,000 ֏",
+        icon: pitakIcon,
+    },
+    {
+        image: "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1724334734516--0.3032056818160267image.webp&w=1920&q=75",
+        title: "Singer",
+        description: "Our singers, with their amazing voice and talent, will create a unique atmosphere. Immerse yourself in the world of sounds and rhythms, enjoying the indescribable pleasure ",
+        price: "150,000 ֏",
+        icon: pitakIcon,
+    },
+    {
         image: "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1724336474729--0.7810543034069704image.webp&w=1920&q=75",
         title: "Fire Show",
         description: "The fire show will create a bright and wonderful entertainment that will always be imprinted in your memory. Mastering the art of playing with fire, our",
@@ -37,4 +51,5 @@ export const showData: ShowType[] = [
         price: "60000Դ",
         icon: pitakIcon,
     },
+
 ];

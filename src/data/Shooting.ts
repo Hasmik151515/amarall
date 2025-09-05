@@ -10,17 +10,24 @@ export interface ShootingItem {
 
 export const ShootingData: ShootingItem[] = [
     {
-        image: "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1724336474729--0.7810543034069704image.webp&w=1920&q=75",
-        title: "Fire Show",
-        description: "The fire show will create a bright and wonderful entertainment that will always be imprinted in your memory. Mastering the art of playing with fire, our",
-        price: "50000Դ",
+        image: "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1726045632835--0.6404655108118316image.webp&w=1920&q=75",
+        title: "Photo shoot",
+        description: "We are pleased to offer a professional photo shooting service. Our goal is to make your event or project happen in a bold and creative environment without any technical",
+        price: "20,000 ֏",
         icon: pitakIcon,
     },
     {
-        image: "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1724338250161--0.20494831224542853image.webp&w=1920&q=75",
-        title: "Violinist",
-        description: "Our talented musicians will create a unique atmosphere that will fill your event with musical wonders, from classical sounds to modern hits. Accompanied by melodies, you will",
-        price: "80000Դ",
+        image: "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1726045956349--0.40971954076083006image.webp&w=1920&q=75",
+        title: "Video shooting",
+        description: "Your videos will get high quality and professional touch with our video capture service. Increase the quality of your videos without a big investment. The cost may change",
+        price: "35,000 ֏",
+        icon: pitakIcon,
+    },
+    {
+        image: "https://amaranoc.am/_next/image?url=https%3A%2F%2Fapi.amaranoc.am%2F1726046177472--0.6775833503340363image.webp&w=1920&q=75",
+        title: "Shooting with a drone",
+        description: "Give your projects unparalleled visual quality with our professional drones. We offer drone photography armed with the latest technology, which provides unprecedented",
+        price: "25,000 ֏",
         icon: pitakIcon,
     },
 
