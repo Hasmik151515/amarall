@@ -3,11 +3,13 @@ import usersIcon from "../assets/users.png";
 import pitakIcon from "../assets/pitak.png";
 import gazaraguynIcon from "../assets/gazaraguyn.png";
 import prod from "../assets/prod.png";
+import des from "../assets/des.png";
 
 export const icons = {
   location: locationIcon,
   users: usersIcon,
   pitak: pitakIcon,
   gazaraguyn: gazaraguynIcon,
-  prod: prod
+  prod: prod,
+  des: des,
 };

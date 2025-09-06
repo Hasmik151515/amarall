@@ -5,6 +5,9 @@ import { icons } from "../data/icons";
 import BestOfferItem from "./BestOfferItem";
 import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
+import OfferCard from "./OfferCard"; // Եթե OfferCard առանձին ֆայլում է, import անենք
+import Footertree from "../components/footerfive";
+import LastParttree from "../components/LastPartfive";
 
 type ValuePiece = Date | null;
 type Value = ValuePiece | [ValuePiece, ValuePiece];
@@ -142,8 +145,9 @@ const OfferDetail: React.FC = () => {
                     < p className="font-normal text-[14px] "></p>
                     <img className="absolute top-[130px] left-[30px] h-[300px] w-[670px]" src={icons.prod} alt="" />
                 </div>
+
                 <div className="relative top-[120px] left-[30px] w-[700px] bg-white rounded-2xl shadow-lg z-50 p-4">
-                    <div className="flex justify-between items-center mb-3">
+                    < div className="flex justify-between items-center mb-3">
                         <h2 className="text-lg font-bold">Choose the days you want</h2>
                         <button onClick={toggleCalendar} className="text-gray-600 hover:text-orange-400">
                             ✕
@@ -156,7 +160,8 @@ const OfferDetail: React.FC = () => {
                         calendarType="gregory"
                         prev2Label={null}
                         next2Label={null}
-                        className="w-full"
+                        className="w-full rounded-[20px] h-[330px]"
+
                     />
 
                     <div className="flex justify-between items-center mt-4">
@@ -169,9 +174,25 @@ const OfferDetail: React.FC = () => {
 
                     </div>
                 </div>
+            </div >
+            <div className="w-[1420px] h-[650px] border border-black absolute top-[1400px] left-[60px] rounded-[20px] p-7 ">
+                <img className="h-[550px] w-[900px] rounded-[20px]" src={icons.des} alt="" />
             </div>
-
-        </div>
+            <div className="absolute top-[2000px]">
+                <div className="h-[2px] w-[530px] bg-black relative left-[70px] top-[200px]"></div>
+                <div className="absolute left-[620px] top-[170px] w-[400px] text-[40px] font-bold font-sans">
+                    SIMILAR OFFERS
+                </div>
+                <div className="h-[2px] w-[500px] bg-black relative left-[960px] top-[200px]"></div>
+                <div className="grid grid-cols-3 gap-6 mt-40 px-12 relative top-[150px]">
+                    {bestOffers.map((offer) => (
+                        <OfferCard key={offer.id} offer={offer} icons={icons} />
+                    ))}
+                </div>
+            </div>
+            <Footertree />
+            <LastParttree />
+        </div >
     );
 };
 
