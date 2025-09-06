@@ -26,9 +26,8 @@ const Header: React.FC = () => {
     let timeout: NodeJS.Timeout;
 
     const handleScroll = () => {
-      setShowSticky(true); // scroll անելու ժամանակ header-ը երևում է
+      setShowSticky(true);
 
-      // եթե scroll կանգնի, 300ms հետո թաքցնել
       if (timeout) clearTimeout(timeout);
       timeout = setTimeout(() => setShowSticky(false), 300);
     };
@@ -99,7 +98,6 @@ const Header: React.FC = () => {
         {headerContent}
       </div>
 
-      {/* Նորմալ header content */}
       <div className="relative z-40">{headerContent}</div>
 
     </>

@@ -58,7 +58,6 @@ const CommonOffersItem: React.FC<CommonOffersItemProps> = ({ offer, icons }) => 
                 }`}
             onClick={() => navigate(`/offer/${offer.id}`)}
         >
-            {/* Image slider */}
             <div className="relative h-[250px] w-full overflow-hidden">
                 <img
                     src={images[currentImageIndex]}
@@ -84,7 +83,6 @@ const CommonOffersItem: React.FC<CommonOffersItemProps> = ({ offer, icons }) => 
                 )}
             </div>
 
-            {/* Favorite */}
             <i
                 className={`fa-heart absolute top-3 right-3 cursor-pointer text-2xl z-10 ${isFavorite ? "fa-solid text-red-500" : "fa-regular text-white"
                     }`}
@@ -94,7 +92,6 @@ const CommonOffersItem: React.FC<CommonOffersItemProps> = ({ offer, icons }) => 
                 }}
             ></i>
 
-            {/* Info */}
             <img
                 src={icons.location}
                 className="absolute top-[260px] left-2"

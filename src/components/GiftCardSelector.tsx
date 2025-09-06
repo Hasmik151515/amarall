@@ -28,7 +28,6 @@ const GiftCardSelector: FC = () => {
             phone,
         });
 
-        // Example: Close modal
         setIsModalOpen(false);
         setName("");
         setPhone("");
@@ -58,7 +57,6 @@ const GiftCardSelector: FC = () => {
                 order
             </button>
 
-            {/* Modal */}
             {isModalOpen && (
                 <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50">
                     <div className="bg-white w-[550px] h-[600px] p-6 rounded-[20px] shadow-lg relative">

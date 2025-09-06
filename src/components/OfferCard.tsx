@@ -27,20 +27,18 @@ const OfferCard: React.FC<{
         );
     };
 
-    // ✅ Auto-slide (3 վայրկյան)
     useEffect(() => {
         const interval = setInterval(() => {
             setCurrentImageIndex((prev) =>
                 prev === offer.image.length - 1 ? 0 : prev + 1
             );
-        }, 3000); // 3 վայրկյան
+        }, 3000);
 
         return () => clearInterval(interval);
     }, [offer.image.length]);
 
     return (
         <div className="rounded-[10px] shadow-[4px_4px_10px_rgba(0,0,0,0.25)] relative w-full h-[370px] overflow-hidden">
-            {/* 🖼️ Նկար */}
             <div className="relative h-[250px] w-full overflow-hidden">
                 <img
                     className="h-full w-full object-cover"
@@ -48,31 +46,13 @@ const OfferCard: React.FC<{
                     alt={offer.location}
                 />
 
-                {/* ◀️ Prev / Next ▶️ */}
-                {/* {offer.image.length > 1 && (
-                    <>
-                        <button
-                            onClick={goToPrevImage}
-                            className="absolute top-1/2 left-2 -translate-y-1/2 bg-black/50 text-white rounded-full px-2"
-                        >
-                            ◀
-                        </button>
-                        <button
-                            onClick={goToNextImage}
-                            className="absolute top-1/2 right-2 -translate-y-1/2 bg-black/50 text-white rounded-full px-2"
-                        >
-                            ▶
-                        </button>
-                    </>
-                )} */}
+
             </div>
 
-            {/* 📍 Տեղանքը */}
             <div className="absolute top-[260px] left-2 flex items-center space-x-2">
                 <span className="font-medium">{offer.location}</span>
             </div>
 
-            {/* 👥 Մարդկանց քանակը */}
             <img
                 src={icons.users}
                 className="absolute top-[257px] left-[210px]"
@@ -82,7 +62,6 @@ const OfferCard: React.FC<{
                 <span className="font-medium">{offer.people}</span>
             </div>
 
-            {/* 💰 Գինը */}
             <img src={icons.pitak} className={offer.className} alt="pitak" />
             <span className={offer.class}>{offer.price}</span>
         </div>

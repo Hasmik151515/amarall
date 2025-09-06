@@ -17,7 +17,7 @@ interface ServicesProps {
 }
 
 const serviceComponents: Record<string, React.FC> = {
-    Service: Proffesion, // Service category → Proffesion
+    Service: Proffesion,
     Show,
     Event,
     Technics,
@@ -27,23 +27,19 @@ const serviceComponents: Record<string, React.FC> = {
 };
 
 const Services: React.FC<ServicesProps> = ({ onLogout, userEmail }) => {
-    // 👉 Default active category = "Service"
     const [activeCategory, setActiveCategory] = useState<string>("Service");
 
     const ActiveComponent = activeCategory ? serviceComponents[activeCategory] : null;
 
     return (
         <div>
-            {/* Logout */}
 
 
-            {/* Category icons */}
             <ServiceTypesList
                 setActiveCategory={setActiveCategory}
                 activeCategory={activeCategory}
             />
 
-            {/* Render active category */}
             <div className="mt-10">
                 {ActiveComponent && <ActiveComponent />}
             </div>

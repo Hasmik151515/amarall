@@ -15,7 +15,6 @@ const MapCal: React.FC = () => {
 
   return (
     <div>
-      {/* Map button */}
       <div
         className="absolute top-[120px] left-[450px] h-[45.2px] w-[108px] border rounded-[40px] grid grid-cols-[54px_54px] items-center cursor-pointer"
         onClick={toggleMap}

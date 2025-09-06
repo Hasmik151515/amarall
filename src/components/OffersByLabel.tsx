@@ -6,7 +6,6 @@ const allOffers = [...commonOffers, ...bestOffers];
 const OffersByLabel: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("");
 
-  // Ֆիլտրված ցանկը ըստ ընտրված category
   const filteredOffers = selectedCategory
     ? allOffers.filter(
       (offer) =>
@@ -15,14 +14,12 @@ const OffersByLabel: React.FC = () => {
     : allOffers;
 
   const handleClick = (offer: typeof allOffers[0]) => {
-    // Քանի որ label-ը category-ի հետ է համեմատվում
     const category = offer.category || "";
     setSelectedCategory(category);
   };
 
   return (
     <div className="p-4">
-      {/* Տանիքների ցուցադրում */}
       <div className="grid grid-cols-3 gap-6">
         {filteredOffers.map((offer) => (
           <div
@@ -37,7 +34,6 @@ const OffersByLabel: React.FC = () => {
               <p className="text-sm text-green-600 font-semibold">Has Gazar</p>
             )}
 
-            {/* Extra info for bestOffers */}
             {"overnight" in offer && (
               <div className="text-sm mt-1">
                 <p>Overnight: {offer.night} nights</p>
@@ -47,7 +43,6 @@ const OffersByLabel: React.FC = () => {
               </div>
             )}
 
-            {/* Images */}
             <div className="flex gap-2 mt-3 overflow-x-auto">
               {offer.image.map((img, idx) => (
                 <img
@@ -62,7 +57,6 @@ const OffersByLabel: React.FC = () => {
         ))}
       </div>
 
-      {/* Reset button */}
       {selectedCategory && (
         <button
           onClick={() => setSelectedCategory("")}

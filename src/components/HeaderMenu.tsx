@@ -17,9 +17,9 @@ function HeaderMenu({ menuItems }: HeaderMenuProps): React.ReactElement {
     const lower = label.toLowerCase();
 
     if (lower === "home") {
-      navigate("/"); // 🔹 Home → '/'
+      navigate("/");
     } else if (lower === "sales") {
-      navigate("/sales"); // 🔹 Sales → '/sales'
+      navigate("/sales");
     } else {
       const path = "/" + lower.replace(/\s+/g, "-");
       navigate(path);

@@ -30,7 +30,6 @@ const HouseTypes: React.FC<HouseTypesProps> = ({ setHideBestOffers }) => {
 
   return (
     <div>
-      {/* House Types */}
       <div className="absolute top-[210px] left-[450px] h-[90px] w-[1020px] border-t border-b border-[#E5E7EB] flex overflow-x-auto whitespace-nowrap gap-5">
         {houseTypes.map((type: HouseType, idx: number) => (
           <div
@@ -45,7 +44,6 @@ const HouseTypes: React.FC<HouseTypesProps> = ({ setHideBestOffers }) => {
         ))}
       </div>
 
-      {/* Filtered Offers */}
       <div className="absolute top-[400px] left-[450px] w-[1020px] grid gap-[15px] grid-cols-[330px_330px_330px] transition-opacity duration-500">
         {filteredOffers.map((offer) => (
           <div
@@ -76,7 +74,6 @@ const HouseTypes: React.FC<HouseTypesProps> = ({ setHideBestOffers }) => {
         ))}
       </div>
 
-      {/* Reset Button */}
       {selectedCategory && (
         <button
           onClick={() => handleClick(selectedCategory)}

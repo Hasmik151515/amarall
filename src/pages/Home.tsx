@@ -73,13 +73,12 @@ const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
             setHideBestOffers={setHideBestOffers}
           />
           <MapCal />
-          <HouseTypes setHideBestOffers={setHideBestOffers} />
 
           <Squareblock setColumns={setColumns} />
 
           <BestOffer
             columns={columns}
-            selectedRegions={selectedRegions} // <-- այստեղ pass ենք անում ամբողջ array
+            selectedRegions={selectedRegions}
             filteredCount={filteredCount}
             hideBestOffers={hideBestOffers}
           />
@@ -90,7 +89,7 @@ const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
             filteredCount={filteredCount}
             hideBestOffers={hideBestOffers}
           />
-
+          <HouseTypes setHideBestOffers={setHideBestOffers} />
 
           <Pagination columns={columns} />
           <Footer columns={columns} />

@@ -5,7 +5,7 @@ import { icons } from "../data/icons";
 import BestOfferItem from "./BestOfferItem";
 import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
-import OfferCard from "./OfferCard"; // Եթե OfferCard առանձին ֆայլում է, import անենք
+import OfferCard from "./OfferCard";
 import Footertree from "../components/footerfive";
 import LastParttree from "../components/LastPartfive";
 
@@ -36,13 +36,12 @@ const OfferDetail: React.FC = () => {
     const convertPrice = (priceAMD: number, currency: "AMD" | "USD" | "EUR" | "RUB") => {
         switch (currency) {
             case "USD":
-                return (priceAMD / 400).toFixed(2) + "$"; // օրինակ 1$ ≈ 400֏
             case "EUR":
-                return (priceAMD / 430).toFixed(2) + "€"; // 1€ ≈ 430֏
+                return (priceAMD / 430).toFixed(2) + "€";
             case "RUB":
-                return (priceAMD / 4.5).toFixed(2) + "₽"; // 1₽ ≈ 4.5֏
+                return (priceAMD / 4.5).toFixed(2) + "₽";
             default:
-                return priceAMD + "Դ"; // AMD by default
+                return priceAMD + "Դ";
         }
     };
 
@@ -109,7 +108,6 @@ const OfferDetail: React.FC = () => {
 
 
             <div className="grid grid-cols-[810px_610px] gap-2 relative left-[60px] top-[100px] ">
-                {/* Առաջին նկար */}
                 <div>
                     <img
                         src={offer.image[0]}
@@ -118,7 +116,6 @@ const OfferDetail: React.FC = () => {
                     />
                 </div>
 
-                {/* Մնացած 4 նկարները */}
                 <div className="grid grid-cols-2 grid-rows-2 gap-2">
                     {offer.image.slice(1, 5).map((img, idx) => (
                         <img

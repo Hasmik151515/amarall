@@ -4,7 +4,6 @@ import GiftCardSelector from "../components/GiftCardSelector";
 const GiftCardSection: React.FC = () => {
     return (
         <div className="grid grid-cols-[700px_700px] relative left-[50px] top-[100px] gap-7">
-            {/* Տեքստային մաս */}
             <div className="grid grid-rows-[200px_150px] p-[20px] rounded-[30px] bg-[#FBFBFB]">
                 <div className="text-[32px] font-bold border-b border-orange-500">
                     ORDER A <span className="text-orange-400">GIFT CARD</span>
@@ -21,7 +20,6 @@ const GiftCardSection: React.FC = () => {
                 </div>
             </div>
 
-            {/* Gift Card Selector */}
             <div className="bg-gradient-to-tr from-[#fd993a] to-[#e15b1e] rounded-[30px] grid justify-center">
                 <img
                     className="h-[80px] w-[296px] relative top-[30px] left-[40px]"
