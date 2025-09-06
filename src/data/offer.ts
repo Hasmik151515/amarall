@@ -16,6 +16,7 @@ export const commonOffers = [
         className: "absolute top-[330px] left-[5px]",
         class: "absolute top-[335px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
         classtwo: "absolute top-[335px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
+        category: "Frame houses",
 
     },
     {
@@ -33,6 +34,7 @@ export const commonOffers = [
         price: "60,000 Դ",
         className: "relative top-[75px] left-[5px]",
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
+        category: "Houses",
 
     },
     {
@@ -50,6 +52,7 @@ export const commonOffers = [
         price: "80,000 Դ",
         className: "relative top-[75px] left-[5px]",
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
+        category: "Tiny homes",
 
 
     },
@@ -68,6 +71,7 @@ export const commonOffers = [
         price: "60,000 Դ",
         className: "relative top-[75px] left-[5px]",
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
+        category: "Closed pool",
 
     },
     {
@@ -85,6 +89,7 @@ export const commonOffers = [
         price: "70,000 Դ",
         className: "relative top-[75px] left-[5px]",
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
+        category: "Seclusion",
 
     },
     {
@@ -102,6 +107,7 @@ export const commonOffers = [
         price: "50,000 Դ",
         className: "relative top-[75px] left-[5px]",
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
+        category: "Amazing view",
 
     },
     {
@@ -121,6 +127,7 @@ export const commonOffers = [
         className: "relative top-[75px] left-[5px]",
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
 
+        category: "Trending",
 
     },
     {
@@ -138,6 +145,7 @@ export const commonOffers = [
         price: "40,000 Դ",
         className: "relative top-[75px] left-[5px]",
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
+        category: "Lakefront",
 
     },
     {
@@ -155,6 +163,7 @@ export const commonOffers = [
         price: "75,000 Դ",
         className: "relative top-[75px] left-[5px]",
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
+        category: "Riverside",
 
     }
 ];
@@ -183,8 +192,9 @@ export const bestOffers = [
         count: 3,
         bathroom: "3+",
         Pool: 'closed',
-        Code: "AM142"
+        Code: "AM142",
 
+        category: "Pavilion",
 
     },
     {
@@ -206,6 +216,7 @@ export const bestOffers = [
         price: "80,000 Դ",
         className: "relative top-[75px] left-[5px]",
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
+        category: "Hotels",
 
     },
     {
@@ -227,6 +238,7 @@ export const bestOffers = [
         price: "100,000 Դ",
         className: "relative top-[75px] left-[5px]",
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
+        category: "Design",
 
     },
     {
@@ -248,6 +260,7 @@ export const bestOffers = [
         price: "140,000 Դ",
         className: "relative top-[75px] left-[5px]",
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
+        category: "New",
 
     },
     {
@@ -269,7 +282,7 @@ export const bestOffers = [
         classtwo: "absolute top-[25px] text-[22px]  leading-[28px] font-normal tracking-normal text-orange-400 font-impact  ",
 
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
-
+        caպtegory: 'Apartments',
     },
     {
         id: 6,
