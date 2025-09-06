@@ -73,7 +73,8 @@ const Home: React.FC<{ onLogout: () => void; userEmail: string | null }> = ({
             setHideBestOffers={setHideBestOffers}
           />
           <MapCal />
-          <HouseTypes />
+          <HouseTypes setHideBestOffers={setHideBestOffers} />
+
           <Squareblock setColumns={setColumns} />
 
           <BestOffer

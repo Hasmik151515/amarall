@@ -303,7 +303,7 @@ export const bestOffers = [
         price: "80,000 Դ",
         className: "relative top-[75px] left-[5px]",
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
-
+        category: "RiverSide",
     },
     {
         id: 7,
@@ -324,6 +324,7 @@ export const bestOffers = [
         price: "150,000 Դ",
         className: "relative top-[75px] left-[5px]",
         class: "relative top-[50px] left-[40px] text-[20px] leading-[28px] font-normal tracking-normal text-[#585e6d] font-impact ",
+        category: "Apartments",
 
     },
     {
