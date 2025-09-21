@@ -1,0 +1,20 @@
+{
+  "files": {
+    "main.css": "/amarall/static/css/main.7c98b064.css",
+    "main.js": "/amarall/static/js/main.786ea4ee.js",
+    "static/media/Screenshot 2025-07-07 203347.png": "/amarall/static/media/Screenshot 2025-07-07 203347.b5a486b9f7320d6ba674.png",
+    "static/media/domik.png": "/amarall/static/media/domik.df19a67733da4aa3a657.png",
+    "static/media/domik2.png": "/amarall/static/media/domik2.d815de09a274d24d55a4.png",
+    "static/media/domik3.png": "/amarall/static/media/domik3.ae49bb4e1b0dcc7106ac.png",
+    "static/media/des.png": "/amarall/static/media/des.1208780d8c2ff791691f.png",
+    "static/media/prod.png": "/amarall/static/media/prod.4222b6136d2b9c51f96d.png",
+    "static/media/verj.png": "/amarall/static/media/verj.6d236b453e8ad65248b4.png",
+    "index.html": "/amarall/index.html",
+    "main.7c98b064.css.map": "/amarall/static/css/main.7c98b064.css.map",
+    "main.786ea4ee.js.map": "/amarall/static/js/main.786ea4ee.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.7c98b064.css",
+    "static/js/main.786ea4ee.js"
+  ]
+}
